@@ -1,0 +1,42 @@
+{
+  "Metadata": {
+    "title": "Movena"
+  },
+  "Nav": {
+    "features": "Funktioner",
+    "blog": "Blog",
+    "login": "Log ind",
+    "cta": "Bliv ringet op",
+    "menu": "Menu",
+    "openMenu": "Åbn menu",
+    "closeMenu": "Luk menu",
+    "home": "Movena forside",
+    "skipToContent": "Gå til indhold",
+    "featureItems": {
+      "crm": "CRM",
+      "opgavestyring": "Opgavestyring",
+      "automationer": "Automationer",
+      "okonomistyring": "Økonomistyring",
+      "app": "App",
+      "tilbudsformular": "Tilbudsformular",
+      "salg": "Salg",
+      "lagerstyring": "Lagerstyring"
+    }
+  },
+  "Common": {
+    "cta": "Bliv ringet op",
+    "step": "Trin {number}"
+  },
+  "Walkthrough": {
+    "steps": {
+      "foresporgsel": "Forespørgsel",
+      "tilbud": "Tilbud",
+      "planlaegning": "Planlægning",
+      "jobbet": "Jobbet",
+      "faktura": "Faktura"
+    }
+  },
+  "Footer": {
+    "legal": "© 2026 Movena ApS · CVR 46764129"
+  }
+}

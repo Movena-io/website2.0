@@ -1,0 +1,138 @@
+/* Fallback font while Manrope loads: Arial tuned to Manrope's metrics (from the app) */
+@font-face {
+  font-family: "Manrope Fallback";
+  src: local("Arial");
+  ascent-override: 103.31%;
+  descent-override: 29.07%;
+  line-gap-override: 0%;
+  size-adjust: 103.19%;
+}
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Movena design tokens, copied from the app's globals.css.
+   HSL space-separated (no hsl() wrapper) so <alpha-value> works. Light mode only. */
+:root {
+  /* Brand */
+  --navy: 216 69% 14%;                 /* #0B1F3B */
+  --teal: 199 76% 53%;                 /* #29ABE2, light-blue accent (on trial) */
+  /* --orange is defined in the app but never used on the website. */
+  --brand-accent: ;                    /* reserved for a later 60/30/10 accent test; leave empty */
+
+  /* Surface / text */
+  --background: 0 0% 100%;             /* #FFFFFF */
+  --foreground: 222 47% 11%;           /* #0F172A, slate-900 */
+  --card: 0 0% 100%;
+  --card-foreground: 222 47% 11%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 222 47% 11%;
+  --subtle: 210 40% 98%;               /* #F8FAFC, light section background (website only) */
+
+  /* Action / state */
+  --primary: 224 76% 48%;              /* #1D4ED8, blue-700 */
+  --primary-foreground: 0 0% 100%;
+  --secondary: 0 0% 100%;
+  --secondary-foreground: 216 69% 14%; /* navy */
+  --muted: 0 0% 100%;                  /* white, not grey: use bg-accent for a grey fill */
+  --muted-foreground: 215 19% 35%;     /* #475569, slate-600 */
+  --accent: 210 40% 96%;               /* #F1F5F9, slate-100 */
+  --accent-foreground: 224 76% 48%;
+
+  /* Semantic */
+  --destructive: 0 73% 50%;            /* #DC2626 */
+  --destructive-foreground: 0 0% 100%;
+  --success: 142 76% 36%;              /* #16A34A */
+  --success-foreground: 0 0% 100%;
+  --warning: 38 92% 50%;               /* #F59E0B */
+  --warning-foreground: 222 47% 11%;
+
+  /* Lines / focus */
+  --border: 0 0% 90%;                  /* ~#E5E5E5 */
+  --input: 0 0% 93%;                   /* ~#EDEDED */
+  --ring: 224 76% 48%;                 /* primary */
+
+  --radius: 0.25rem;
+}
+
+/* The app uses overflow-x: hidden here. That makes body a scroll container and breaks
+   the sticky nav, so the website uses clip: same "no sideways scroll", sticky still works. */
+html,
+body {
+  max-width: 100vw;
+  overflow-x: clip;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+@layer base {
+  * {
+    border-color: hsl(var(--border));
+  }
+  body {
+    color: hsl(var(--foreground));
+    background: hsl(var(--background));
+    font-family: var(--font-sans), "Manrope Fallback", Manrope, ui-sans-serif, system-ui, sans-serif;
+    font-feature-settings: "cv11", "ss01";
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  table {
+    font-variant-numeric: tabular-nums;
+  }
+  /* Anchored sections stop below the sticky nav (64px mobile, 80px desktop). */
+  [id] {
+    scroll-margin-top: 80px;
+  }
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Marketing type and spacing scale (CLAUDE.md). Mobile first, desktop from lg (1024px). */
+@layer components {
+  .type-h1 {
+    @apply text-[36px] font-bold leading-[1.1] tracking-[-0.02em] text-foreground lg:text-[56px] lg:leading-[1.05];
+  }
+  .type-h2 {
+    @apply text-[28px] font-bold leading-[1.15] tracking-[-0.015em] text-foreground lg:text-[40px] lg:leading-[1.1];
+  }
+  /* Between H2 and H3: walkthrough step titles (not in CLAUDE.md's scale; flagged). */
+  .type-title {
+    @apply text-[24px] font-bold leading-[1.2] tracking-[-0.01em] text-foreground lg:text-[30px] lg:leading-[1.15];
+  }
+  .type-h3 {
+    @apply text-[18px] font-semibold leading-[1.3] text-foreground lg:text-[20px];
+  }
+  .type-body {
+    @apply text-base leading-[1.6] text-muted-foreground lg:text-lg;
+  }
+  .type-eyebrow {
+    @apply text-xs font-semibold uppercase tracking-[0.08em];
+  }
+  /* Content width: max 1280px with 80px side padding on desktop, 24px on mobile. */
+  .container-site {
+    @apply mx-auto w-full max-w-site px-6 md:px-10 lg:px-20;
+  }
+  /* Section spacing: 112px top and bottom on desktop, 64px on mobile. */
+  .section-y {
+    @apply py-16 lg:py-28;
+  }
+}
+
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+}

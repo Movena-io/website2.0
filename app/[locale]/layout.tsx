@@ -33,7 +33,13 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   metadataBase: new URL(SITE_URL),
   title: { default: "Movena · Software til flyttefirmaer", template: "%s" },
-  icons: { icon: "/favicon.png" },
+  // favicon.ico (app/favicon.ico) is added by Next itself; this adds the sharper PNG,
+  // the home-screen icon and the manifest, all made from public/brand/movena-mark-primary.png.
+  icons: {
+    icon: [{ url: "/favicon.png", sizes: "96x96", type: "image/png" }],
+    apple: "/apple-touch-icon.png",
+  },
+  manifest: "/site.webmanifest",
 };
 
 export function generateStaticParams() {

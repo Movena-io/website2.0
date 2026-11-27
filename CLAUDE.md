@@ -25,42 +25,62 @@ Next.js 15.5 (App Router), React 18.3, TypeScript strict, Tailwind 3.4 with tail
 - Blog posts: one Markdown file per post in `content/blog/<slug>.md`. Slugs never change, because Google ranks the current URLs. Before adding or editing a post, read `content/blog/README.md`.
 - Hosting: Vercel, project `website`. `main` is production: every push to it goes live on movena.io. Work on a branch, check its Vercel preview, and merge only when Samuel has approved the preview.
 
-## Design tokens (copy exactly)
+## Design tokens
 
-Colours, as HSL variables in `globals.css`, same names as the app:
+The values below were measured in a browser on the live build (27.11.2026). The CSS is a long chain of overrides, so the last matching rule wins: when in doubt, measure with `getComputedStyle` instead of reading one rule. If you change a token, update this section in the same commit, because this is the one written copy.
 
-| Token | Hex | Use |
+Where they live: the pages use `--mv-*` on `.mv-home` in `styles/home.css`; header, footer and shared parts use the same values as `--color-*` in `styles/site.css`; `app/globals.css` holds the app's HSL names for the shadcn components.
+
+Colours:
+
+| `--mv-*` | Hex | Use |
 | --- | --- | --- |
-| `--primary` | #1D4ED8 | Buttons, links, active states, focus ring |
-| `--navy` | #0B1F3B | Footer, dark bands |
-| `--teal` | #29ABE2 | Light-blue accent (on trial; may change after visual review) |
-| `--foreground` | #0F172A | Text |
-| `--muted-foreground` | #475569 | Secondary text |
-| `--border` | #E5E5E5 | Borders, dividers |
-| `--accent` | #F1F5F9 | Hover fills |
-| light section background | #F8FAFC | Every second section |
-| `--brand-accent` | unset | Reserved for a later 60/30/10 accent test; leave empty |
+| `ink` | #0F172A | Headings and body text |
+| `muted` | #475569 | Leads, body copy, eyebrows, tags |
+| `subtle` | #64748B | Grey second half of two-tone headings (4.55:1 on #F8FAFC) |
+| `line` | #E5E5E5 | Borders, hairlines |
+| `line-soft` | #F1F5F9 | Light fills (feature kicker pill) |
+| `canvas` | #F8FAFC | Every second section, feature cards |
+| `primary` | #1D4ED8 | CTA link, buttons, links, nav phone number, focus |
+| `primary-hover` | #1E40AF | Hover on primary |
+| `navy` | #0B1F3B | Footer, testimonial band, one dark band per page |
+| `sky` | #29ABE2 | Accent inside gradients only |
 
-There is no orange anywhere on the site, even though the app's CSS still defines `--orange`.
+There is no orange anywhere on the site, even though the app's CSS defines `--orange`. `--brand-accent` stays empty (reserved for a later 60/30/10 test).
 
-- Radius: copy the app's `borderRadius` override exactly (`DEFAULT`, `md`, `lg`, `xl`, `2xl`, `3xl` = 4px; `sm`, `xs` = 2px; `panel` = 6px). Sharp corners are the Movena look.
-- Shadow: only `shadow-pop` (`0 1px 2px rgba(0,0,0,.04), 0 8px 24px -8px rgba(0,0,0,.18)`) on product mock-ups and the Funktioner dropdown.
-- Font: Manrope, self-hosted with `next/font/local` from `app/fonts/manrope-latin-wght.woff2` (variable, `display: "swap"`, `--font-sans`), so visitors make no request to Google. Body uses `font-feature-settings: "cv11", "ss01"` and antialiased smoothing.
-- Icons: lucide-react, `strokeWidth={1.5}`.
+Type: Manrope, self-hosted with `next/font/local` from `app/fonts/manrope-latin-wght.woff2` (the full Fontsource variable file, because Google's trimmed files drop the `ss01`/`cv11` glyphs the design uses). Body uses `font-feature-settings: "cv11", "ss01"`. Headings 500, body 400.
 
-Marketing type and spacing (new, not in the app):
+| Element | Class | Desktop (1440) | Phone (390) |
+| --- | --- | --- | --- |
+| Homepage H1 | `.mv-hero .mv-h1` | 60px, line-height 1.02, −0.04em | 34px |
+| Feature H1 | `.fx-h1` | 47.5px, 1.02, −0.04em | 32px |
+| Section H2 | `.mv-h2` | 38–40px, 1.08, −0.025 to −0.03em | 26–28px |
+| Large solution H2 | `.fx-headrow.is-big .fx-h2` | 52px, 1.08, −0.035em | 32px |
+| Card H3 | `.fx-card h3`, `.mv-pain-card h3` | 19–22px, 1.25–1.3 | same |
+| Hero lead | `.mv-hero-lead` | 20px, 1.55, muted | 17px |
+| Body and leads | `.fx-lead`, `.fx-text` | 18px, 1.6, muted | 18px |
+| Card text | `.fx-card p` | 16px, 1.6, muted | 16px |
+| Eyebrow | `.fx-eyebrow` | 13px, 400, uppercase, 0.08em, muted | same |
+| Nav links | `.site-header nav a` | 14px, 600, #334155; hover turns primary, no box | in the menu |
 
-| Element | Desktop | Mobile |
-| --- | --- | --- |
-| H1 | 56px, line-height 1.05, 700, tracking -0.02em | 36px, 1.1 |
-| H2 | 40px, 1.1, 700, tracking -0.015em | 28px, 1.15 |
-| H3 large (step titles) | 30px, 1.15, 700, tracking -0.01em | 24px, 1.2 |
-| H3 | 20px, 1.3, 600 | 18px |
-| Body | 18px, 1.6, muted-foreground | 16px |
-| Eyebrow | 12px, 600, uppercase, tracking 0.08em | same |
-| Button | 48px tall, px-6, 16px 600 | full width in forms and CTAs |
-| Content width | max 1280px, 80px side padding | 24px |
-| Section spacing | 112px top and bottom | 64px |
+Spacing and layout:
+
+- Content width: `.mv-wrap` is `min(100% - 48px, 1280px)`.
+- Section padding: homepage 128px (72px on phones), feature pages 112px (64px).
+- Breakpoints in use: 1100, 1023, 767 and 640px.
+
+Shapes and effects:
+
+- Radius: cards 6px, buttons and nav links 4px, small tags and the feature kicker are pills. Sharp corners are the Movena look; pills only for small labels.
+- Shadow `0 1px 2px rgba(0,0,0,.04), 0 8px 24px -8px rgba(0,0,0,.18)` only on product mock-ups, menus and the cookie banner.
+- Navy bands carry a soft glow (`radial-gradient(60% 50% at 50% 100%, rgb(29 78 216 / 0.35), transparent 70%)` on navy).
+
+CTAs:
+
+- In the hero, the CTAs are text links: "Bliv ringet op" (18px, 700, primary, arrow) and the phone number +45 50 28 28 56 (ink, 400).
+- The header button is the one filled button (primary, 4px radius, 40px tall).
+
+Icons: lucide-react, `strokeWidth={1.5}`.
 
 ## Rules
 

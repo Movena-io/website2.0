@@ -255,8 +255,7 @@ export function LegalPage({ privacy }: { privacy: boolean }) {
   );
 }
 
-// DRAFT for review before launch. Written to cover GDPR article 13 and the Danish
-// cookie rules; have it checked against the data processing agreements Movena has signed.
+// Privacy policy (GDPR article 13 and the Danish cookie rules). Update the date below when it changes.
 function PrivacyText() {
   return (
     <div className="mv-prose">
@@ -378,7 +377,7 @@ function PrivacyText() {
       <h2>Ændringer</h2>
       <p>
         Vi opdaterer politikken, når vi ændrer, hvordan vi behandler oplysninger. Senest
-        opdateret: [dato ved lancering].
+        opdateret: 27. november 2026.
       </p>
     </div>
   );

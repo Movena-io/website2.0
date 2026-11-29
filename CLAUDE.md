@@ -66,7 +66,7 @@ Marketing type and spacing (new, not in the app):
 
 - Never invent copy, customer names, quotes, numbers, prices or ratings. Only customers, quotes and logos Samuel has approved go on the site (now RH Flyt and Athene Flyttefirma), and a made-up claim on a sales site is a trust and legal problem. When a copy slot is empty, render a visible placeholder like `[Mangler tekst: Hero H1]` so it can't ship by accident.
 - Customer-facing text is Danish and addresses the reader as "I/jer". Samuel writes it; you place it verbatim. If a text doesn't fit the layout, tell him instead of rewriting it.
-- The only call to action is "Bliv ringet op". No "Book en demo", no cal.com links, no second way in. On Home it scrolls to the form (`#kontakt`); elsewhere it links to `/da/bliv-ringet-op`. The one exception Samuel chose: five blog posts end with the text "Book en demo", linking to `/da/bliv-ringet-op`.
+- The only call to action is "Bliv ringet op". No "Book en demo", no cal.com links, no second way in. On Home it scrolls to the form (`#kontakt`); elsewhere it links to `/da/bliv-ringet-op`. The one exception Samuel chose: five blog posts end with the text "Book en demo", linking to `/da/bliv-ringet-op`. Blog posts may also end with "Book en demo" without approval.
 - Product visuals (`HeroDashboard.tsx`, `FeatureMocks.tsx`, the app screenshots) must look exactly like the real app. Never draw an app screen that doesn't exist in the product.
 - No plain spinners (`animate-spin`, `Loader2`). The app uses Movena loader components; until they're copied over, show a "Sender..." label.
 - In UI text, avoid em dashes; use a comma, colon or full stop. This matches the app.
@@ -83,7 +83,7 @@ A change is done when: `npm run build` and `npm run lint` pass with no TypeScrip
 
 - Commit only the files your task touched: never `git add -A`, `git add .` or `git commit -a`.
 - Never leave commits unpushed. Never force push, rebase, reset or merge on your own.
-- Never push to `main` directly; it is production.
+- Never push to `main` directly; it is production. Exception: blog posts (files in `content/blog/` and images in `public/blog/`) may be committed and pushed directly to `main` without a branch, preview or approval.
 
 ## npm audit
 

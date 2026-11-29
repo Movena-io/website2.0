@@ -35,15 +35,15 @@ Derfor handler det om at høre om ændringen tidligt. Det er en af de [måder fl
 
 De to sidste kan I stort set fjerne med en påmindelse. Den første kan I gøre billigere med depositum og klare regler.
 
-## Påmindelsen dagen før
+## Påmindelsen før flytningen
 
 Mange kunder har travlt i ugen op til en flytning. Nøgler, flyttekasser, adresseændring. Det er let at glemme at ringe til flyttefirmaet.
 
-En påmindelse dagen før giver kunden en anledning til at sige til. Den bekræfter tid og adresse. Og den minder om det, der skal være klar: kasser pakket, nøgler ved hånden, plads til bilen.
+En påmindelse før flytningen giver kunden en anledning til at sige til. Jo tidligere den går ud, jo mere tid har I til at fylde dagen, hvis kunden aflyser. Den bekræfter tid og adresse. Og den minder om det, der skal være klar: kasser pakket, nøgler ved hånden, plads til bilen.
 
 Gøres det i hånden, bliver det glemt i de travle uger. Det er netop de uger, hvor det betyder mest.
 
-I Movena går påmindelsen automatisk ud dagen før flytningen. Kunden får også en ordrebekræftelse på mail, når tilbuddet er accepteret, og en mail, når flytningen er lagt i kalenderen. Kontoret skal ikke huske noget af det.
+I Movena vælger I selv, hvor længe før flytningen kunden skal have påmindelsen. Derefter går den automatisk ud. Kunden får også en ordrebekræftelse på mail, når tilbuddet er accepteret, og en mail, når flytningen er lagt i kalenderen. Kontoret skal ikke huske noget af det.
 
 ## Depositum: når kunden har noget på spil
 
@@ -96,7 +96,7 @@ Det er en afvejning. Det beskytter jer mest på store flytninger og travle datoe
 
 ### Hvornår skal påmindelsen sendes?
 
-Dagen før flytningen. Så er den tæt nok på til at blive læst, og der er stadig tid til at rette en adresse eller få styr på parkeringen.
+Det afhænger af, hvad I vil have ud af den. Nogle dage før giver jer tid til at fylde dagen, hvis kunden aflyser. Dagen før er bedst til at minde om det praktiske. I Movena vælger I selv tidspunktet.
 
 ### Hvad gør vi, når kunden aflyser i sidste øjeblik?
 
@@ -104,7 +104,7 @@ Følg jeres afbudsregler, men start med at tilbyde en ny dato. Tit er en aflysni
 
 ### Kan Movena sende påmindelser automatisk?
 
-Ja. Påmindelsen går automatisk ud dagen før flytningen, så kontoret ikke skal huske det.
+Ja. I vælger selv, hvor længe før flytningen påmindelsen skal gå ud, og så sker det automatisk. Kontoret skal ikke huske det.
 
 ## Lad påmindelserne køre af sig selv
 

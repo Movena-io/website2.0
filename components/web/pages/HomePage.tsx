@@ -134,7 +134,7 @@ export function HomePage() {
   return (
     <div className="mv-home">
       <Hero />
-      <ProofBand merge />
+      <ProofBand />
       <PainSection />
       <Walkthrough steps={walkthrough}>
         <DemoVideo />
@@ -313,16 +313,9 @@ export function PhoneDay() {
 
 /* ---------- Proof: customer quotes ---------- */
 
-export function ProofBand({
-  withNicolai = true,
-  merge = false,
-}: {
-  withNicolai?: boolean;
-  /* On Home the card runs straight into the light section below it. */
-  merge?: boolean;
-}) {
+export function ProofBand({ withNicolai = true }: { withNicolai?: boolean }) {
   return (
-    <section className={cx("mv-proof", merge && "is-merge")} aria-label="Det siger vores kunder">
+    <section className="mv-proof" aria-label="Det siger vores kunder">
       <div className="mv-wrap mv-proof-grid">
         <div className={cx("mv-proof-card", withNicolai && "has-two")}>
           <figure className="mv-proof-figure">

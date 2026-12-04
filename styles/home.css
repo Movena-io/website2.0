@@ -9029,10 +9029,23 @@ a.mv-path-start:hover .mv-path-go {
   padding-top: 0;
 }
 
+/* The second testimonial is set apart by a line across the whole card and more room. */
 .mv-proof .mv-proof-card .mv-proof-next {
   border-top: 1px solid #e5e5e5;
-  margin-top: 56px;
-  padding-top: 56px;
+  margin: 80px -56px 0;
+  padding: 80px 56px 0;
+}
+
+/* Home: the card has no bottom edge and becomes the light section below, while the
+   navy stays on both sides until that section starts. */
+.mv-proof.is-merge {
+  padding-bottom: 0;
+}
+
+.mv-proof.is-merge .mv-proof-card {
+  border-radius: 4px 4px 0 0;
+  padding-bottom: 80px;
+  background: var(--mv-canvas);
 }
 
 .mv-proof-card .mv-proof-quote p {
@@ -9082,8 +9095,12 @@ a.mv-path-start:hover .mv-path-go {
   }
 
   .mv-proof .mv-proof-card .mv-proof-next {
-    margin-top: 40px;
-    padding-top: 40px;
+    margin: 48px -24px 0;
+    padding: 48px 24px 0;
+  }
+
+  .mv-proof.is-merge .mv-proof-card {
+    padding-bottom: 48px;
   }
 
   /* On phones the logo, name and title come first, above the quote. */

@@ -9176,3 +9176,24 @@ a.mv-path-start:hover .mv-path-go {
     padding: 40px 24px 0;
   }
 }
+
+/* ---------- Quote band heading, with a line that separates it from the hero ---------- */
+
+.mv-proof-head {
+  margin-bottom: 48px;
+  border-top: 1px solid rgb(255 255 255 / 0.16);
+  padding-top: 56px;
+}
+
+.mv-proof-head .mv-h2 {
+  color: #fff;
+  text-align: center;
+  text-wrap: balance;
+}
+
+@media (max-width: 767px) {
+  .mv-proof-head {
+    margin-bottom: 32px;
+    padding-top: 40px;
+  }
+}

@@ -315,8 +315,11 @@ export function PhoneDay() {
 
 export function ProofBand({ withNicolai = true }: { withNicolai?: boolean }) {
   return (
-    <section className="mv-proof" aria-label="Det siger vores kunder">
+    <section className="mv-proof" aria-labelledby="mv-proof-title">
       <div className="mv-wrap mv-proof-grid">
+        <div className="mv-proof-head">
+          <h2 className="mv-h2" id="mv-proof-title">Derfor vælger danske flyttefirmaer Movena</h2>
+        </div>
         <div className={cx("mv-proof-card", withNicolai && "has-two")}>
           <figure className="mv-proof-figure">
             <blockquote className="mv-proof-quote">

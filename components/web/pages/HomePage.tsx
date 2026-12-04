@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type RefObject } from "react";
 import {
   AlertCircle,
   ArrowRight,
@@ -313,9 +313,68 @@ export function PhoneDay() {
 
 /* ---------- Proof: customer quotes ---------- */
 
+/* The quote cards rise into view one after the other, and their contents follow a moment
+   later. Only opacity and transform move. Nothing is hidden without JavaScript or under
+   reduced motion, and a band that is already on screen when the page loads stays as it is. */
+function useProofEntry(rootRef: RefObject<HTMLElement | null>) {
+  useEffect(() => {
+    const root = rootRef.current;
+    if (!root) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (!("IntersectionObserver" in window) || !("animate" in Element.prototype)) return;
+
+    const cards = Array.from(root.querySelectorAll<HTMLElement>(".mv-proof-figure"));
+    const head = root.querySelector<HTMLElement>(".mv-proof-head .mv-h2");
+    if (!cards.length || root.getBoundingClientRect().top < window.innerHeight * 0.85) return;
+
+    const ease = "cubic-bezier(0.16, 1, 0.3, 1)";
+    const parts = cards.flatMap((card) =>
+      Array.from(card.querySelectorAll<HTMLElement>(".mv-proof-side, .mv-proof-quote")),
+    );
+    const all = [head, ...cards, ...parts].filter(Boolean) as HTMLElement[];
+    all.forEach((el) => (el.style.opacity = "0"));
+
+    const play = () => {
+      const run = (el: HTMLElement, from: string, delay: number, duration: number) =>
+        el.animate(
+          [
+            { opacity: 0, transform: from },
+            { opacity: 1, transform: "none" },
+          ],
+          { duration, delay, easing: ease, fill: "backwards" },
+        );
+      all.forEach((el) => (el.style.opacity = ""));
+      if (head) run(head, "translateY(16px)", 0, 600);
+      cards.forEach((card, index) => {
+        const start = 120 + index * 160;
+        run(card, "translateY(48px) scale(0.97)", start, 900);
+        card.querySelectorAll<HTMLElement>(".mv-proof-side, .mv-proof-quote").forEach((part, i) => {
+          run(part, "translateY(16px)", start + 220 + i * 110, 700);
+        });
+      });
+    };
+
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (!entries.some((entry) => entry.isIntersecting)) return;
+        observer.disconnect();
+        play();
+      },
+      { threshold: 0.2 },
+    );
+    observer.observe(cards[0]);
+    return () => {
+      observer.disconnect();
+      all.forEach((el) => (el.style.opacity = ""));
+    };
+  }, [rootRef]);
+}
+
 export function ProofBand({ withNicolai = true }: { withNicolai?: boolean }) {
+  const rootRef = useRef<HTMLElement>(null);
+  useProofEntry(rootRef);
   return (
-    <section className="mv-proof" aria-labelledby="mv-proof-title">
+    <section className="mv-proof" aria-labelledby="mv-proof-title" ref={rootRef}>
       <div className="mv-wrap mv-proof-grid">
         <div className="mv-proof-head">
           <h2 className="mv-h2" id="mv-proof-title">Derfor vælger danske flyttefirmaer Movena</h2>

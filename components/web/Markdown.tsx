@@ -4,12 +4,12 @@ import { Link } from "./router";
 /*
   A small Markdown renderer for blog posts, so no extra dependency is needed.
   It builds React elements (never raw HTML): headings, paragraphs, lists, quotes,
-  images, rules, **bold**, *italic*, `code` and [links](url).
+  images, rules, **bold**, *italic*, `code`, [links](url) and [Mangler …] placeholders.
 */
 
 function inline(text: string, key = 0): ReactNode[] {
   const out: ReactNode[] = [];
-  const pattern = /(!?\[([^\]]*)\]\(([^)\s]+)\)|\*\*([^*]+)\*\*|__([^_]+)__|\*([^*]+)\*|_([^_]+)_|`([^`]+)`)/g;
+  const pattern = /(!?\[([^\]]*)\]\(([^)\s]+)\)|\*\*([^*]+)\*\*|__([^_]+)__|\*([^*]+)\*|_([^_]+)_|`([^`]+)`|\[Mangler [^\]]*\])/g;
   let last = 0;
   let match: RegExpExecArray | null;
   let n = 0;
@@ -17,7 +17,14 @@ function inline(text: string, key = 0): ReactNode[] {
     if (match.index > last) out.push(text.slice(last, match.index));
     const id = `${key}-${n++}`;
     const [whole, , label, href, bold, bold2, italic, italic2, code] = match;
-    if (whole.startsWith("![")) {
+    if (whole.startsWith("[Mangler ")) {
+      // A placeholder for missing copy or pictures: marked so it can't go live unnoticed.
+      out.push(
+        <mark key={id} className="ig-missing">
+          {whole}
+        </mark>,
+      );
+    } else if (whole.startsWith("![")) {
       out.push(<img key={id} src={href} alt={label} loading="lazy" />);
     } else if (href !== undefined) {
       const safe = /^(https?:|mailto:|tel:|\/|#)/.test(href) ? href : "#";

@@ -310,7 +310,7 @@ export function PhoneDay() {
   );
 }
 
-/* ---------- Proof: the first customer quote ---------- */
+/* ---------- Proof: customer quotes ---------- */
 
 export function ProofBand() {
   return (
@@ -350,6 +350,19 @@ export function ProofBand() {
             <span className="mv-proof-who">
               <span className="mv-proof-name">Henning</span>
               <span>Ejer af R&amp;H Flyt &amp; Transport og Athene Flyttefirma</span>
+            </span>
+          </figcaption>
+        </figure>
+        {/* Second testimonial: waiting for the quote, name, company and logo from Samuel. */}
+        <figure className="mv-proof-figure mv-proof-next">
+          <blockquote className="mv-proof-quote">
+            <p>[Mangler tekst: Citat fra kunde 2]</p>
+          </blockquote>
+          <figcaption className="mv-proof-side">
+            <span className="mv-proof-logos mv-proof-logo-missing">[Mangler: Logo]</span>
+            <span className="mv-proof-who">
+              <span className="mv-proof-name">[Mangler tekst: Navn]</span>
+              <span>[Mangler tekst: Titel og firma]</span>
             </span>
           </figcaption>
         </figure>

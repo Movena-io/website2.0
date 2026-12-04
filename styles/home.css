@@ -8870,3 +8870,21 @@ a.mv-path-start:hover .mv-path-go {
     transition: none;
   }
 }
+
+/* ---------- Second testimonial, under the first in the same navy band ---------- */
+
+.mv-home .mv-proof-next {
+  margin-top: 72px;
+}
+
+.mv-proof-logo-missing {
+  color: var(--mv-navy);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+@media (max-width: 767px) {
+  .mv-home .mv-proof-next {
+    margin-top: 48px;
+  }
+}

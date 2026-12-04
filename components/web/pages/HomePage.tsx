@@ -381,17 +381,20 @@ export function NicolaiWho() {
 
 function NicolaiFigure() {
   const [open, setOpen] = useState(false);
-  const [first, ...rest] = nicolai.paragraphs;
-  const last = rest.length - 1;
+  const last = nicolai.paragraphs.length - 1;
 
   return (
     <figure className="mv-proof-figure mv-proof-next">
       <div className="mv-proof-quote">
         <blockquote>
-          <p>“{first}</p>
+          {!open && <p>“{nicolai.teaser}”</p>}
           <div className="mv-proof-more" id="nicolai-more" hidden={!open}>
-            {rest.map((text, index) => (
-              <p key={index}>{index === last ? `${text}”` : text}</p>
+            {nicolai.paragraphs.map((text, index) => (
+              <p key={index}>
+                {index === 0 && "“"}
+                {text}
+                {index === last && "”"}
+              </p>
             ))}
           </div>
         </blockquote>

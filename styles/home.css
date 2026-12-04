@@ -8877,12 +8877,11 @@ a.mv-path-start:hover .mv-path-go {
   margin-top: 72px;
 }
 
-.mv-proof-next .mv-proof-quote p + p,
-.mv-proof-more {
+.mv-proof-more p + p {
   margin-top: 0.6em;
 }
 
-.mv-proof-more p {
+.mv-proof-more p + p {
   text-indent: 0;
 }
 

@@ -317,44 +317,46 @@ export function ProofBand({ withNicolai = true }: { withNicolai?: boolean }) {
   return (
     <section className="mv-proof" aria-label="Det siger vores kunder">
       <div className="mv-wrap mv-proof-grid">
-        <figure className="mv-proof-figure">
-          <blockquote className="mv-proof-quote">
-            <p>
-              “Et helt år med dårlige og besværlige systemer. Med Movena har vi endelig fundet
-              det, vi ledte efter.”
-            </p>
-          </blockquote>
-          <figcaption className="mv-proof-side">
-            <span className="mv-proof-logos">
-              <a
-                className="mv-proof-logo-link"
-                href="https://rh-flyt.dk/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="R&H Flyt & Transport (åbner i et nyt vindue)"
-              >
-                <img className="mv-logo-rh" src="/brand/kunder/rh-flyt-transport.svg" alt="" />
-              </a>
-              <a
-                className="mv-athene mv-proof-logo-link"
-                href="https://athene-flyttefirma.dk/"
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="Athene Flyttefirma (åbner i et nyt vindue)"
-              >
-                <img className="mv-logo-athene" src="/brand/kunder/athene-flyttefirma.png" alt="" />
-                <span className="mv-athene-word" aria-hidden="true">
-                  Athene Flyttefirma
-                </span>
-              </a>
-            </span>
-            <span className="mv-proof-who">
-              <span className="mv-proof-name">Henning</span>
-              <span>Ejer af R&amp;H Flyt &amp; Transport og Athene Flyttefirma</span>
-            </span>
-          </figcaption>
-        </figure>
-        {withNicolai && <NicolaiFigure />}
+        <div className={cx("mv-proof-card", withNicolai && "has-two")}>
+          <figure className="mv-proof-figure">
+            <blockquote className="mv-proof-quote">
+              <p>
+                “Et helt år med dårlige og besværlige systemer. Med Movena har vi endelig fundet
+                det, vi ledte efter.”
+              </p>
+            </blockquote>
+            <figcaption className="mv-proof-side">
+              <span className="mv-proof-logos">
+                <a
+                  className="mv-proof-logo-link"
+                  href="https://rh-flyt.dk/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="R&H Flyt & Transport (åbner i et nyt vindue)"
+                >
+                  <img className="mv-logo-rh" src="/brand/kunder/rh-flyt-transport.svg" alt="" />
+                </a>
+                <a
+                  className="mv-athene mv-proof-logo-link"
+                  href="https://athene-flyttefirma.dk/"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  aria-label="Athene Flyttefirma (åbner i et nyt vindue)"
+                >
+                  <img className="mv-logo-athene" src="/brand/kunder/athene-flyttefirma.png" alt="" />
+                  <span className="mv-athene-word" aria-hidden="true">
+                    Athene Flyttefirma
+                  </span>
+                </a>
+              </span>
+              <span className="mv-proof-who">
+                <span className="mv-proof-name">Henning</span>
+                <span>Ejer af R&amp;H Flyt &amp; Transport og Athene Flyttefirma</span>
+              </span>
+            </figcaption>
+          </figure>
+          {withNicolai && <NicolaiFigure />}
+        </div>
       </div>
     </section>
   );
@@ -385,19 +387,22 @@ export function NicolaiWho() {
 
 function NicolaiFigure() {
   const [open, setOpen] = useState(false);
-  const last = nicolai.bandParagraphs.length - 1;
+  /* The first sentence never moves; "Vis mere" only adds the rest under it. */
+  const rest = nicolai.bandParagraphs.slice(1);
 
   return (
     <figure className="mv-proof-figure mv-proof-next">
       <div className="mv-proof-quote">
         <blockquote>
-          {!open && <p>“{nicolai.teaser}”</p>}
+          <p>
+            “{nicolai.teaser}
+            {!open && "”"}
+          </p>
           <div className="mv-proof-more" id="nicolai-more" hidden={!open}>
-            {nicolai.bandParagraphs.map((text, index) => (
+            {rest.map((text, index) => (
               <p key={index}>
-                {index === 0 && "“"}
                 {text}
-                {index === last && "”"}
+                {index === rest.length - 1 && "”"}
               </p>
             ))}
           </div>

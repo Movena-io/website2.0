@@ -8877,27 +8877,17 @@ a.mv-path-start:hover .mv-path-go {
   margin-top: 72px;
 }
 
-.mv-proof-more p + p {
+/* "Vis mere": the rest appears under the first sentence, which stays where it is. */
+.mv-proof-more {
   margin-top: 0.6em;
 }
 
-.mv-proof-more p + p {
+.mv-proof-more p {
   text-indent: 0;
 }
 
-.mv-proof-more:not([hidden]) {
-  animation: mv-proof-more-in 320ms var(--mv-ease) both;
-}
-
-@keyframes mv-proof-more-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+.mv-proof-more p + p {
+  margin-top: 0.6em;
 }
 
 .mv-proof-toggle {
@@ -9020,11 +9010,169 @@ a.mv-path-start:hover .mv-path-go {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mv-proof-more:not([hidden]) {
-    animation: none;
-  }
-
   .mv-proof-toggle svg {
     transition: none;
+  }
+}
+
+/* ---------- Quote band: the testimonials sit on a white card inside the navy band ---------- */
+
+.mv-proof-card {
+  border-radius: 4px;
+  padding: 56px;
+  background: #fff;
+  color: var(--mv-ink);
+}
+
+.mv-proof .mv-proof-card .mv-proof-figure {
+  border-top: 0;
+  padding-top: 0;
+}
+
+/* The second testimonial is set apart by a line across the whole card and more room. */
+.mv-proof .mv-proof-card .mv-proof-next {
+  border-top: 1px solid #e5e5e5;
+  margin: 80px -56px 0;
+  padding: 80px 56px 0;
+}
+
+.mv-proof-card .mv-proof-quote p {
+  color: var(--mv-ink);
+}
+
+/* Logo, name and title stay together at the top, so "Vis mere" never moves them. */
+.mv-proof-card .mv-proof-side {
+  align-content: start;
+  gap: 20px;
+}
+
+.mv-proof-card .mv-proof-logos {
+  padding: 0;
+  background: none;
+}
+
+.mv-proof-card .mv-proof-who {
+  color: var(--mv-muted);
+}
+
+.mv-proof-card .mv-proof-name {
+  color: var(--mv-ink);
+}
+
+.mv-proof-card .mv-proof-logo-link:focus-visible {
+  outline-color: var(--mv-primary);
+}
+
+.mv-proof-card .mv-proof-toggle {
+  color: var(--mv-ink);
+  text-decoration-color: rgb(15 23 42 / 0.3);
+}
+
+.mv-proof-card .mv-proof-toggle:hover {
+  color: var(--mv-primary);
+  text-decoration-color: currentColor;
+}
+
+.mv-proof-card .mv-proof-toggle:focus-visible {
+  outline-color: var(--mv-primary);
+}
+
+@media (max-width: 767px) {
+  .mv-proof-card {
+    padding: 28px 24px;
+  }
+
+  .mv-proof .mv-proof-card .mv-proof-next {
+    margin: 48px -24px 0;
+    padding: 48px 24px 0;
+  }
+
+  /* On phones the logo, name and title come first, above the quote. */
+  .mv-proof-card .mv-proof-side {
+    grid-row: 1;
+  }
+
+  .mv-proof-card .mv-proof-quote {
+    grid-row: 2;
+  }
+}
+
+/* ---------- Quote band, round 3: two testimonials side by side, rounder card ---------- */
+
+.mv-proof-card {
+  border-radius: 8px;
+}
+
+/* Each testimonial is one column: logo, name and title on top, the quote under it. */
+.mv-proof .mv-proof-card .mv-proof-figure {
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 28px;
+}
+
+.mv-proof-card .mv-proof-side,
+.mv-proof-card .mv-proof-quote {
+  grid-column: 1;
+}
+
+.mv-proof-card .mv-proof-side {
+  grid-row: 1;
+}
+
+.mv-proof-card .mv-proof-quote {
+  grid-row: 2;
+}
+
+.mv-proof-card .mv-proof-logos {
+  min-height: 56px;
+}
+
+.mv-proof-card.has-two {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.mv-proof-card.has-two .mv-proof-quote p {
+  font-size: clamp(20px, 1.9vw, 26px);
+  line-height: 1.3;
+}
+
+/* Both columns get the same text width, with a line in the middle between them. */
+.mv-proof .mv-proof-card.has-two > .mv-proof-figure:first-child {
+  padding-right: 56px;
+}
+
+.mv-proof .mv-proof-card.has-two .mv-proof-next {
+  margin: 0;
+  border-top: 0;
+  border-left: 1px solid #e5e5e5;
+  padding: 0 0 0 56px;
+}
+
+@media (max-width: 900px) {
+  .mv-proof-card.has-two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mv-proof .mv-proof-card.has-two > .mv-proof-figure:first-child {
+    padding-right: 0;
+  }
+
+  .mv-proof .mv-proof-card.has-two .mv-proof-next {
+    margin: 56px -56px 0;
+    border-top: 1px solid #e5e5e5;
+    border-left: 0;
+    padding: 56px 56px 0;
+  }
+}
+
+@media (max-width: 767px) {
+  .mv-proof .mv-proof-card .mv-proof-figure {
+    gap: 20px;
+  }
+
+  .mv-proof .mv-proof-card.has-two .mv-proof-next {
+    margin: 40px -24px 0;
+    padding: 40px 24px 0;
   }
 }

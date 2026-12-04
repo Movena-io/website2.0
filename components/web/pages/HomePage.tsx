@@ -1033,13 +1033,13 @@ export function CallbackSection() {
     <section className="mv-callback" id="kontakt">
       <div className="mv-wrap mv-callback-inner">
         <div className="mv-callback-copy">
-          <h2 className="mv-h2">Få en gennemgang tilpasset jeres forretning</h2>
+          <h2 className="mv-h2">Lad os tage en uforpligtende snak</h2>
           <p className="mv-lead">
-            Udfyld formularen, så ringer vi jer op. På opkaldet viser vi Movena med en af jeres egne
-            flytninger.
+            Udfyld formularen, så ringer vi jer op til en uforpligtende snak. I hører mere om os, og
+            vil I se Movena, viser vi det gerne.
           </p>
           <ul className="mv-callback-points">
-            {["20 minutters introduktion", "Fokus på jeres arbejdsgange", "Ingen forpligtelser"].map(
+            {["Ingen forpligtelser", "Fokus på jer og jeres hverdag", "Se Movena, hvis I har lyst"].map(
               (point) => (
                 <li key={point}>
                   <Check aria-hidden="true" /> {point}

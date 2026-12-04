@@ -354,7 +354,26 @@ export function ProofBand({ withNicolai = true }: { withNicolai?: boolean }) {
               </span>
               <span className="mv-proof-who">
                 <span className="mv-proof-name">Henning</span>
-                <span>Ejer af R&amp;H Flyt &amp; Transport og Athene Flyttefirma</span>
+                <span>
+                  Ejer af{" "}
+                  <a
+                    className="mv-proof-company"
+                    href="https://rh-flyt.dk/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    R&amp;H Flyt &amp; Transport
+                  </a>{" "}
+                  og{" "}
+                  <a
+                    className="mv-proof-company"
+                    href="https://athene-flyttefirma.dk/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                  >
+                    Athene Flyttefirma
+                  </a>
+                </span>
               </span>
             </figcaption>
           </figure>
@@ -372,7 +391,7 @@ export function NicolaiWho() {
       <span className="mv-proof-logos">
         <a
           className="mv-proof-logo-link"
-          href="https://deskaldedeflyttemaend.dk/"
+          href={nicolai.url}
           target="_blank"
           rel="noopener"
           aria-label="De Skaldede Flyttemænd (åbner i et nyt vindue)"
@@ -382,7 +401,12 @@ export function NicolaiWho() {
       </span>
       <span className="mv-proof-who">
         <span className="mv-proof-name">{nicolai.name}</span>
-        <span>{nicolai.role}</span>
+        <span>
+          {nicolai.role}{" "}
+          <a className="mv-proof-company" href={nicolai.url} target="_blank" rel="noopener">
+            {nicolai.company}
+          </a>
+        </span>
       </span>
     </>
   );

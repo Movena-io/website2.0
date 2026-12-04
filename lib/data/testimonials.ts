@@ -8,6 +8,13 @@ export const nicolai = {
   /* The short version shown first in the quote band, chosen by Samuel. */
   teaser:
     "Vi har fået et langt bedre overblik over vores kunder, tilbud og flytteopgaver, og det har gjort vores hverdag betydeligt nemmere.",
+  /* The shorter full version behind "Vis mere" in the quote band (Home, Bliv ringet op),
+     with two sentences left out at Samuel's request. Om os shows all paragraphs. */
+  bandParagraphs: [
+    "Vi har fået et langt bedre overblik over vores kunder, tilbud og flytteopgaver, og det har gjort vores hverdag betydeligt nemmere.",
+    "Derudover er folkene bag Movena utrolig behagelige at samarbejde med.",
+    "Vi kan varmt anbefale Movena til andre flyttefirmaer, der ønsker at optimere deres administration og skabe mere struktur i hverdagen.",
+  ],
   name: "Nicolai",
   role: "Ejer af De Skaldede Flyttemænd",
 };

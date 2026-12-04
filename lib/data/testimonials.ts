@@ -6,5 +6,5 @@ export const nicolai = {
     "Vi kan varmt anbefale Movena til andre flyttefirmaer, der ønsker at optimere deres administration og skabe mere struktur i hverdagen.",
   ],
   name: "Nicolai",
-  role: "[Mangler tekst: Titel hos De Skaldede Flyttemænd]",
+  role: "Ejer af De Skaldede Flyttemænd",
 };

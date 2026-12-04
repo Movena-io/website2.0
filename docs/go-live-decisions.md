@@ -35,7 +35,7 @@ in this repo.
 6. **Google Analytics**: loads only after consent in the cookie banner. Check that the data
    retention in GA is 14 months or less, as the policy says.
 7. **Testimonial**: Henning's written OK for the quote, name and both logos.
-   Nicolai (De Skaldede Flyttemænd): his written OK for the quote, name and logo, and his
-   title, which shows as `[Mangler tekst: …]` until Samuel sends it.
+   Nicolai (De Skaldede Flyttemænd): OK given (Samuel, 4.12.2026). The logo is a redraw of
+   the 101px file from their website; swap in an original file if they send one.
 8. **After launch**: submit `https://movena.io/sitemap.xml` in Google Search Console and check
    the redirects; decide on the permanent `/` → `/da` redirect (above).

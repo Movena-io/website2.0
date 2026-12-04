@@ -9187,6 +9187,8 @@ a.mv-path-start:hover .mv-path-go {
 
 .mv-proof-head .mv-h2 {
   color: #fff;
+  text-align: center;
+  text-wrap: balance;
 }
 
 @media (max-width: 767px) {

@@ -318,7 +318,7 @@ export function ProofBand({ withNicolai = true }: { withNicolai?: boolean }) {
     <section className="mv-proof" aria-labelledby="mv-proof-title">
       <div className="mv-wrap mv-proof-grid">
         <div className="mv-proof-head">
-          <h2 className="mv-h2" id="mv-proof-title">Hvad nogle siger om Movena</h2>
+          <h2 className="mv-h2" id="mv-proof-title">Derfor vælger danske flyttefirmaer Movena</h2>
         </div>
         <div className={cx("mv-proof-card", withNicolai && "has-two")}>
           <figure className="mv-proof-figure">

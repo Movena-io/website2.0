@@ -8877,27 +8877,17 @@ a.mv-path-start:hover .mv-path-go {
   margin-top: 72px;
 }
 
-.mv-proof-more p + p {
+/* "Vis mere": the rest appears under the first sentence, which stays where it is. */
+.mv-proof-more {
   margin-top: 0.6em;
 }
 
-.mv-proof-more p + p {
+.mv-proof-more p {
   text-indent: 0;
 }
 
-.mv-proof-more:not([hidden]) {
-  animation: mv-proof-more-in 320ms var(--mv-ease) both;
-}
-
-@keyframes mv-proof-more-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+.mv-proof-more p + p {
+  margin-top: 0.6em;
 }
 
 .mv-proof-toggle {
@@ -9020,10 +9010,6 @@ a.mv-path-start:hover .mv-path-go {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .mv-proof-more:not([hidden]) {
-    animation: none;
-  }
-
   .mv-proof-toggle svg {
     transition: none;
   }

@@ -385,19 +385,22 @@ export function NicolaiWho() {
 
 function NicolaiFigure() {
   const [open, setOpen] = useState(false);
-  const last = nicolai.bandParagraphs.length - 1;
+  /* The first sentence never moves; "Vis mere" only adds the rest under it. */
+  const rest = nicolai.bandParagraphs.slice(1);
 
   return (
     <figure className="mv-proof-figure mv-proof-next">
       <div className="mv-proof-quote">
         <blockquote>
-          {!open && <p>“{nicolai.teaser}”</p>}
+          <p>
+            “{nicolai.teaser}
+            {!open && "”"}
+          </p>
           <div className="mv-proof-more" id="nicolai-more" hidden={!open}>
-            {nicolai.bandParagraphs.map((text, index) => (
+            {rest.map((text, index) => (
               <p key={index}>
-                {index === 0 && "“"}
                 {text}
-                {index === last && "”"}
+                {index === rest.length - 1 && "”"}
               </p>
             ))}
           </div>

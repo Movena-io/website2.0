@@ -34,6 +34,7 @@ import {
 import { Link } from "@/components/web/router";
 import { CallbackForm } from "@/components/web/Forms";
 import { reasons, type ReasonIconName } from "@/lib/data/reasons";
+import { nicolai } from "@/lib/data/testimonials";
 import { Walkthrough } from "@/components/web/Walkthrough";
 import { HeroDashboard } from "@/components/web/HeroDashboard";
 import { cx } from "@/components/web/Ui";
@@ -312,7 +313,7 @@ export function PhoneDay() {
 
 /* ---------- Proof: customer quotes ---------- */
 
-export function ProofBand() {
+export function ProofBand({ withNicolai = true }: { withNicolai?: boolean }) {
   return (
     <section className="mv-proof" aria-label="Det siger vores kunder">
       <div className="mv-wrap mv-proof-grid">
@@ -353,21 +354,62 @@ export function ProofBand() {
             </span>
           </figcaption>
         </figure>
-        {/* Second testimonial: waiting for the quote, name, company and logo from Samuel. */}
-        <figure className="mv-proof-figure mv-proof-next">
-          <blockquote className="mv-proof-quote">
-            <p>[Mangler tekst: Citat fra kunde 2]</p>
-          </blockquote>
-          <figcaption className="mv-proof-side">
-            <span className="mv-proof-logos mv-proof-logo-missing">[Mangler: Logo]</span>
-            <span className="mv-proof-who">
-              <span className="mv-proof-name">[Mangler tekst: Navn]</span>
-              <span>[Mangler tekst: Titel og firma]</span>
-            </span>
-          </figcaption>
-        </figure>
+        {withNicolai && <NicolaiFigure />}
       </div>
     </section>
+  );
+}
+
+
+export function NicolaiWho() {
+  return (
+    <>
+      <span className="mv-proof-logos">
+        <img
+          className="mv-logo-dsf"
+          src="/brand/kunder/de-skaldede-flyttemaend.png"
+          alt="De Skaldede Flyttemænd"
+        />
+      </span>
+      <span className="mv-proof-who">
+        <span className="mv-proof-name">{nicolai.name}</span>
+        <span>{nicolai.role}</span>
+      </span>
+    </>
+  );
+}
+
+function NicolaiFigure() {
+  const [open, setOpen] = useState(false);
+  const [first, ...rest] = nicolai.paragraphs;
+  const last = rest.length - 1;
+
+  return (
+    <figure className="mv-proof-figure mv-proof-next">
+      <div className="mv-proof-quote">
+        <blockquote>
+          <p>“{first}</p>
+          <div className="mv-proof-more" id="nicolai-more" hidden={!open}>
+            {rest.map((text, index) => (
+              <p key={index}>{index === last ? `${text}”` : text}</p>
+            ))}
+          </div>
+        </blockquote>
+        <button
+          type="button"
+          className="mv-proof-toggle"
+          aria-expanded={open}
+          aria-controls="nicolai-more"
+          onClick={() => setOpen((value) => !value)}
+        >
+          {open ? "Vis mindre" : "Vis mere"}
+          <ChevronDown strokeWidth={1.5} aria-hidden="true" />
+        </button>
+      </div>
+      <figcaption className="mv-proof-side">
+        <NicolaiWho />
+      </figcaption>
+    </figure>
   );
 }
 

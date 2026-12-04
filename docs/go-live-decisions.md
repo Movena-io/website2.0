@@ -35,7 +35,7 @@ in this repo.
 6. **Google Analytics**: loads only after consent in the cookie banner. Check that the data
    retention in GA is 14 months or less, as the policy says.
 7. **Testimonial**: Henning's written OK for the quote, name and both logos.
-   Second testimonial: quote, name, title, company and logo from Samuel, with the customer's
-   written OK. Until then the band shows `[Mangler tekst: …]` placeholders.
+   Nicolai (De Skaldede Flyttemænd): his written OK for the quote, name and logo, and his
+   title, which shows as `[Mangler tekst: …]` until Samuel sends it.
 8. **After launch**: submit `https://movena.io/sitemap.xml` in Google Search Console and check
    the redirects; decide on the permanent `/` → `/da` redirect (above).

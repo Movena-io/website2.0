@@ -8870,3 +8870,161 @@ a.mv-path-start:hover .mv-path-go {
     transition: none;
   }
 }
+
+/* ---------- Nicolai's testimonial: under Henning's in the navy band ---------- */
+
+.mv-home .mv-proof-next {
+  margin-top: 72px;
+}
+
+.mv-proof-more p + p {
+  margin-top: 0.6em;
+}
+
+.mv-proof-more p + p {
+  text-indent: 0;
+}
+
+.mv-proof-more:not([hidden]) {
+  animation: mv-proof-more-in 320ms var(--mv-ease) both;
+}
+
+@keyframes mv-proof-more-in {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+.mv-proof-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 48px;
+  margin-top: 16px;
+  border-radius: 4px;
+  color: #fff;
+  font-size: 16px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-decoration-color: rgb(255 255 255 / 0.4);
+  text-underline-offset: 4px;
+  transition: text-decoration-color 160ms ease;
+}
+
+.mv-proof-toggle:hover {
+  text-decoration-color: #fff;
+}
+
+.mv-proof-toggle:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 4px;
+}
+
+.mv-proof-toggle svg {
+  width: 18px;
+  height: 18px;
+  transition: transform 200ms var(--mv-ease);
+}
+
+.mv-proof-toggle[aria-expanded="true"] svg {
+  transform: rotate(180deg);
+}
+
+.mv-logo-dsf {
+  width: 52px;
+  height: 52px;
+}
+
+/* ---------- Om os: the whole testimonial, large ---------- */
+
+.mv-story {
+  padding-block: var(--mv-section);
+  background: var(--mv-canvas);
+}
+
+.mv-home .mv-story-figure {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 48px;
+}
+
+.mv-story-quote {
+  grid-column: 2;
+  grid-row: 1;
+}
+
+.mv-story-quote p {
+  color: var(--mv-ink);
+  font-size: 30px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  line-height: 1.25;
+  text-wrap: pretty;
+}
+
+.mv-story-quote p:first-child {
+  text-indent: -0.42em;
+}
+
+.mv-story-quote p + p {
+  margin-top: 0.8em;
+}
+
+.mv-story-side {
+  align-content: start;
+}
+
+.mv-story .mv-proof-logos {
+  border: 1px solid #e5e5e5;
+}
+
+.mv-story .mv-proof-who {
+  color: var(--mv-muted);
+}
+
+.mv-story .mv-proof-name {
+  color: var(--mv-ink);
+}
+
+@media (max-width: 1023px) {
+  .mv-home .mv-story-figure {
+    grid-template-columns: 1fr;
+    gap: 32px;
+  }
+
+  .mv-story-quote,
+  .mv-story-side {
+    grid-column: 1;
+    grid-row: auto;
+  }
+}
+
+@media (max-width: 767px) {
+  .mv-home .mv-proof-next {
+    margin-top: 48px;
+  }
+
+  .mv-story-quote p {
+    font-size: 24px;
+    line-height: 1.3;
+  }
+
+  .mv-story-quote p:first-child {
+    text-indent: 0;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mv-proof-more:not([hidden]) {
+    animation: none;
+  }
+
+  .mv-proof-toggle svg {
+    transition: none;
+  }
+}

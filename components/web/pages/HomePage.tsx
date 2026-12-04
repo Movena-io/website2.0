@@ -34,6 +34,7 @@ import {
 import { Link } from "@/components/web/router";
 import { CallbackForm } from "@/components/web/Forms";
 import { reasons, type ReasonIconName } from "@/lib/data/reasons";
+import { nicolai } from "@/lib/data/testimonials";
 import { Walkthrough } from "@/components/web/Walkthrough";
 import { HeroDashboard } from "@/components/web/HeroDashboard";
 import { cx } from "@/components/web/Ui";
@@ -310,9 +311,9 @@ export function PhoneDay() {
   );
 }
 
-/* ---------- Proof: the first customer quote ---------- */
+/* ---------- Proof: customer quotes ---------- */
 
-export function ProofBand() {
+export function ProofBand({ withNicolai = true }: { withNicolai?: boolean }) {
   return (
     <section className="mv-proof" aria-label="Det siger vores kunder">
       <div className="mv-wrap mv-proof-grid">
@@ -353,8 +354,65 @@ export function ProofBand() {
             </span>
           </figcaption>
         </figure>
+        {withNicolai && <NicolaiFigure />}
       </div>
     </section>
+  );
+}
+
+
+export function NicolaiWho() {
+  return (
+    <>
+      <span className="mv-proof-logos">
+        <img
+          className="mv-logo-dsf"
+          src="/brand/kunder/de-skaldede-flyttemaend.png"
+          alt="De Skaldede Flyttemænd"
+        />
+      </span>
+      <span className="mv-proof-who">
+        <span className="mv-proof-name">{nicolai.name}</span>
+        <span>{nicolai.role}</span>
+      </span>
+    </>
+  );
+}
+
+function NicolaiFigure() {
+  const [open, setOpen] = useState(false);
+  const last = nicolai.paragraphs.length - 1;
+
+  return (
+    <figure className="mv-proof-figure mv-proof-next">
+      <div className="mv-proof-quote">
+        <blockquote>
+          {!open && <p>“{nicolai.teaser}”</p>}
+          <div className="mv-proof-more" id="nicolai-more" hidden={!open}>
+            {nicolai.paragraphs.map((text, index) => (
+              <p key={index}>
+                {index === 0 && "“"}
+                {text}
+                {index === last && "”"}
+              </p>
+            ))}
+          </div>
+        </blockquote>
+        <button
+          type="button"
+          className="mv-proof-toggle"
+          aria-expanded={open}
+          aria-controls="nicolai-more"
+          onClick={() => setOpen((value) => !value)}
+        >
+          {open ? "Vis mindre" : "Vis mere"}
+          <ChevronDown strokeWidth={1.5} aria-hidden="true" />
+        </button>
+      </div>
+      <figcaption className="mv-proof-side">
+        <NicolaiWho />
+      </figcaption>
+    </figure>
   );
 }
 

@@ -7,7 +7,8 @@ import { cx } from "@/components/web/Ui";
 import { formatDate, getPost, posts, type BlogPost } from "@/lib/data/blog";
 import { OtherFeatures } from "./FeaturePage";
 import { reasons } from "@/lib/data/reasons";
-import { CallbackSection, ProofBand, ReasonIcon } from "./HomePage";
+import { CallbackSection, NicolaiWho, ProofBand, ReasonIcon } from "./HomePage";
+import { nicolai } from "@/lib/data/testimonials";
 
 const PHONE = "+45 50 28 28 56";
 const PHONE_HREF = "tel:+4550282856";
@@ -111,7 +112,26 @@ export function AboutPage() {
         </div>
       </section>
 
-      <ProofBand />
+      <section className="mv-story" aria-label="Det siger vores kunder">
+        <div className="mv-wrap">
+          <figure className="mv-story-figure">
+            <blockquote className="mv-story-quote">
+              {nicolai.paragraphs.map((text, index) => (
+                <p key={index}>
+                  {index === 0 && "“"}
+                  {text}
+                  {index === nicolai.paragraphs.length - 1 && "”"}
+                </p>
+              ))}
+            </blockquote>
+            <figcaption className="mv-proof-side mv-story-side">
+              <NicolaiWho />
+            </figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <ProofBand withNicolai={false} />
       <CallbackSection />
     </div>
   );

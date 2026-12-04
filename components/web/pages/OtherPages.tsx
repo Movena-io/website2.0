@@ -22,7 +22,7 @@ export function CallbackPage() {
       <section className="mv-cbpage">
         <div className="mv-wrap mv-cbpage-grid">
           <div className="mv-cbpage-copy">
-            <h1 className="mv-h1 mv-fh1">Fortæl os om jeres flyttefirma</h1>
+            <h1 className="mv-h1 mv-fh1">Lad os tage en uforpligtende snak</h1>
             <p className="mv-lead">
               Udfyld formularen, så ringer vi jer op til en uforpligtende snak. I hører mere om os, og
               vil I se Movena, viser vi det gerne.

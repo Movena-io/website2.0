@@ -9112,3 +9112,97 @@ a.mv-path-start:hover .mv-path-go {
     grid-row: 2;
   }
 }
+
+/* ---------- Quote band, round 3: two testimonials side by side, rounder card ---------- */
+
+.mv-proof-card {
+  border-radius: 8px;
+}
+
+/* Each testimonial is one column: logo, name and title on top, the quote under it. */
+.mv-proof .mv-proof-card .mv-proof-figure {
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 28px;
+}
+
+.mv-proof-card .mv-proof-side,
+.mv-proof-card .mv-proof-quote {
+  grid-column: 1;
+}
+
+.mv-proof-card .mv-proof-side {
+  grid-row: 1;
+}
+
+.mv-proof-card .mv-proof-quote {
+  grid-row: 2;
+}
+
+.mv-proof-card .mv-proof-logos {
+  min-height: 56px;
+}
+
+.mv-proof-card.has-two {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.mv-proof-card.has-two .mv-proof-quote p {
+  font-size: clamp(20px, 1.9vw, 26px);
+  line-height: 1.3;
+}
+
+/* A line between the two columns keeps them apart. */
+.mv-proof .mv-proof-card.has-two .mv-proof-next {
+  margin: 0 0 0 56px;
+  border-top: 0;
+  border-left: 1px solid #e5e5e5;
+  padding: 0 0 0 56px;
+}
+
+/* Home: the navy stops partway down the card; the card's lower half sits on the
+   light section below. */
+.mv-proof.is-merge {
+  padding-bottom: 0;
+  background: linear-gradient(to bottom, var(--mv-navy) 0 62%, var(--mv-canvas) 62% 100%);
+}
+
+.mv-proof.is-merge .mv-proof-card {
+  border: 1px solid #e5e5e5;
+  border-radius: 8px;
+  padding-bottom: 56px;
+  background: #fff;
+}
+
+@media (max-width: 900px) {
+  .mv-proof-card.has-two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .mv-proof .mv-proof-card.has-two .mv-proof-next {
+    margin: 56px -56px 0;
+    border-top: 1px solid #e5e5e5;
+    border-left: 0;
+    padding: 56px 56px 0;
+  }
+
+  .mv-proof.is-merge {
+    background: linear-gradient(to bottom, var(--mv-navy) 0 55%, var(--mv-canvas) 55% 100%);
+  }
+}
+
+@media (max-width: 767px) {
+  .mv-proof .mv-proof-card .mv-proof-figure {
+    gap: 20px;
+  }
+
+  .mv-proof .mv-proof-card.has-two .mv-proof-next {
+    margin: 40px -24px 0;
+    padding: 40px 24px 0;
+  }
+
+  .mv-proof.is-merge .mv-proof-card {
+    padding-bottom: 32px;
+  }
+}

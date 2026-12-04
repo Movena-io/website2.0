@@ -324,7 +324,7 @@ export function ProofBand({
   return (
     <section className={cx("mv-proof", merge && "is-merge")} aria-label="Det siger vores kunder">
       <div className="mv-wrap mv-proof-grid">
-        <div className="mv-proof-card">
+        <div className={cx("mv-proof-card", withNicolai && "has-two")}>
           <figure className="mv-proof-figure">
             <blockquote className="mv-proof-quote">
               <p>

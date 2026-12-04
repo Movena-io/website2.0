@@ -365,11 +365,15 @@ export function NicolaiWho() {
   return (
     <>
       <span className="mv-proof-logos">
-        <img
-          className="mv-logo-dsf"
-          src="/brand/kunder/de-skaldede-flyttemaend.png"
-          alt="De Skaldede Flyttemænd"
-        />
+        <a
+          className="mv-proof-logo-link"
+          href="https://deskaldedeflyttemaend.dk/"
+          target="_blank"
+          rel="noopener"
+          aria-label="De Skaldede Flyttemænd (åbner i et nyt vindue)"
+        >
+          <img className="mv-logo-dsf" src="/brand/kunder/de-skaldede-flyttemaend.png" alt="" />
+        </a>
       </span>
       <span className="mv-proof-who">
         <span className="mv-proof-name">{nicolai.name}</span>

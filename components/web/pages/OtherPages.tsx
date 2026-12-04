@@ -22,13 +22,13 @@ export function CallbackPage() {
       <section className="mv-cbpage">
         <div className="mv-wrap mv-cbpage-grid">
           <div className="mv-cbpage-copy">
-            <h1 className="mv-h1 mv-fh1">Få en gennemgang tilpasset jeres forretning</h1>
+            <h1 className="mv-h1 mv-fh1">Fortæl os om jeres flyttefirma</h1>
             <p className="mv-lead">
-              Udfyld formularen, så ringer vi jer op. På opkaldet viser vi Movena med en af jeres
-              egne flytninger.
+              Udfyld formularen, så ringer vi jer op til en uforpligtende snak. I hører mere om os, og
+              vil I se Movena, viser vi det gerne.
             </p>
             <ul className="mv-cbpage-points">
-              {["20 minutters introduktion", "Fokus på jeres arbejdsgange", "Ingen forpligtelser"].map(
+              {["Ingen forpligtelser", "Fokus på jer og jeres hverdag", "Se Movena, hvis I har lyst"].map(
                 (point) => (
                   <li key={point}>
                     <Check aria-hidden="true" /> {point}

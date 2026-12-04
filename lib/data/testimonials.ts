@@ -16,5 +16,7 @@ export const nicolai = {
     "Vi kan varmt anbefale Movena til andre flyttefirmaer, der ønsker at optimere deres administration og skabe mere struktur i hverdagen.",
   ],
   name: "Nicolai",
-  role: "Ejer af De Skaldede Flyttemænd",
+  role: "Ejer af",
+  company: "De Skaldede Flyttemænd",
+  url: "https://deskaldedeflyttemaend.dk/",
 };

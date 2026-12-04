@@ -9197,3 +9197,23 @@ a.mv-path-start:hover .mv-path-go {
     padding-top: 40px;
   }
 }
+
+/* Company names under the testimonials link to the customers' own sites. */
+.mv-proof-company {
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgb(71 85 105 / 0.4);
+  text-underline-offset: 3px;
+  transition: color 160ms ease, text-decoration-color 160ms ease;
+}
+
+.mv-proof-company:hover {
+  color: var(--mv-primary);
+  text-decoration-color: currentColor;
+}
+
+.mv-proof-company:focus-visible {
+  border-radius: 2px;
+  outline: 2px solid var(--mv-primary);
+  outline-offset: 2px;
+}

@@ -9014,3 +9014,84 @@ a.mv-path-start:hover .mv-path-go {
     transition: none;
   }
 }
+
+/* ---------- Quote band: the testimonials sit on a white card inside the navy band ---------- */
+
+.mv-proof-card {
+  border-radius: 4px;
+  padding: 56px;
+  background: #fff;
+  color: var(--mv-ink);
+}
+
+.mv-proof .mv-proof-card .mv-proof-figure {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.mv-proof .mv-proof-card .mv-proof-next {
+  border-top: 1px solid #e5e5e5;
+  margin-top: 56px;
+  padding-top: 56px;
+}
+
+.mv-proof-card .mv-proof-quote p {
+  color: var(--mv-ink);
+}
+
+/* Logo, name and title stay together at the top, so "Vis mere" never moves them. */
+.mv-proof-card .mv-proof-side {
+  align-content: start;
+  gap: 20px;
+}
+
+.mv-proof-card .mv-proof-logos {
+  padding: 0;
+  background: none;
+}
+
+.mv-proof-card .mv-proof-who {
+  color: var(--mv-muted);
+}
+
+.mv-proof-card .mv-proof-name {
+  color: var(--mv-ink);
+}
+
+.mv-proof-card .mv-proof-logo-link:focus-visible {
+  outline-color: var(--mv-primary);
+}
+
+.mv-proof-card .mv-proof-toggle {
+  color: var(--mv-ink);
+  text-decoration-color: rgb(15 23 42 / 0.3);
+}
+
+.mv-proof-card .mv-proof-toggle:hover {
+  color: var(--mv-primary);
+  text-decoration-color: currentColor;
+}
+
+.mv-proof-card .mv-proof-toggle:focus-visible {
+  outline-color: var(--mv-primary);
+}
+
+@media (max-width: 767px) {
+  .mv-proof-card {
+    padding: 28px 24px;
+  }
+
+  .mv-proof .mv-proof-card .mv-proof-next {
+    margin-top: 40px;
+    padding-top: 40px;
+  }
+
+  /* On phones the logo, name and title come first, above the quote. */
+  .mv-proof-card .mv-proof-side {
+    grid-row: 1;
+  }
+
+  .mv-proof-card .mv-proof-quote {
+    grid-row: 2;
+  }
+}

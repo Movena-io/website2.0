@@ -365,11 +365,15 @@ export function NicolaiWho() {
   return (
     <>
       <span className="mv-proof-logos">
-        <img
-          className="mv-logo-dsf"
-          src="/brand/kunder/de-skaldede-flyttemaend.png"
-          alt="De Skaldede Flyttemænd"
-        />
+        <a
+          className="mv-proof-logo-link"
+          href="https://deskaldedeflyttemaend.dk/"
+          target="_blank"
+          rel="noopener"
+          aria-label="De Skaldede Flyttemænd (åbner i et nyt vindue)"
+        >
+          <img className="mv-logo-dsf" src="/brand/kunder/de-skaldede-flyttemaend.png" alt="" />
+        </a>
       </span>
       <span className="mv-proof-who">
         <span className="mv-proof-name">{nicolai.name}</span>
@@ -381,7 +385,7 @@ export function NicolaiWho() {
 
 function NicolaiFigure() {
   const [open, setOpen] = useState(false);
-  const last = nicolai.paragraphs.length - 1;
+  const last = nicolai.bandParagraphs.length - 1;
 
   return (
     <figure className="mv-proof-figure mv-proof-next">
@@ -389,7 +393,7 @@ function NicolaiFigure() {
         <blockquote>
           {!open && <p>“{nicolai.teaser}”</p>}
           <div className="mv-proof-more" id="nicolai-more" hidden={!open}>
-            {nicolai.paragraphs.map((text, index) => (
+            {nicolai.bandParagraphs.map((text, index) => (
               <p key={index}>
                 {index === 0 && "“"}
                 {text}

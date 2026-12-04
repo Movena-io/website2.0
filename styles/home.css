@@ -9217,3 +9217,43 @@ a.mv-path-start:hover .mv-path-go {
   outline: 2px solid var(--mv-primary);
   outline-offset: 2px;
 }
+
+/* ---------- Quote band: one white card per customer, a small gap between them ---------- */
+
+.mv-proof .mv-proof-card.has-two {
+  gap: 24px;
+  padding: 0;
+  background: none;
+}
+
+.mv-proof .mv-proof-card.has-two > .mv-proof-figure,
+.mv-proof .mv-proof-card.has-two > .mv-proof-figure:first-child,
+.mv-proof .mv-proof-card.has-two .mv-proof-next {
+  margin: 0;
+  border: 0;
+  border-radius: 8px;
+  padding: 56px;
+  background: #fff;
+}
+
+@media (max-width: 900px) {
+  .mv-proof .mv-proof-card.has-two {
+    gap: 16px;
+  }
+
+  .mv-proof .mv-proof-card.has-two > .mv-proof-figure,
+  .mv-proof .mv-proof-card.has-two > .mv-proof-figure:first-child,
+  .mv-proof .mv-proof-card.has-two .mv-proof-next {
+    margin: 0;
+    border: 0;
+    padding: 40px;
+  }
+}
+
+@media (max-width: 767px) {
+  .mv-proof .mv-proof-card.has-two > .mv-proof-figure,
+  .mv-proof .mv-proof-card.has-two > .mv-proof-figure:first-child,
+  .mv-proof .mv-proof-card.has-two .mv-proof-next {
+    padding: 28px 24px;
+  }
+}

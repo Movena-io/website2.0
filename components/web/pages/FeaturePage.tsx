@@ -691,7 +691,7 @@ export function FeaturePage({ slug }: { slug: FeatureKey }) {
   );
 }
 
-function HeadRow({
+export function HeadRow({
   eyebrow,
   title,
   children,

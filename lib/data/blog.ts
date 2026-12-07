@@ -22,7 +22,9 @@ export type BlogPost = {
 };
 
 
-// Read at build time only: every blog page is statically generated.
+// Read when the module loads. Blog pages are static, but the [locale] layout imports this
+// too, so runtime renders (404s) read it as well. next.config.ts traces content/blog into
+// every server function for that reason; do not remove that.
 const dir = path.join(process.cwd(), "content/blog");
 const files: Record<string, string> = Object.fromEntries(
   fs

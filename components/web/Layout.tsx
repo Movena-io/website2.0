@@ -155,6 +155,9 @@ export function SiteFooter({ hasBlog = false }: { hasBlog?: boolean }) {
                 <Link to={`/funktioner/${feature.slug}`}>{feature.shortTitle}</Link>
               </li>
             ))}
+            <li>
+              <Link to="/integrationer">Integrationer</Link>
+            </li>
           </ul>
         </nav>
         <nav className="mf-col" aria-label="Virksomhed">

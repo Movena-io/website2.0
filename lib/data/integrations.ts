@@ -15,6 +15,8 @@ export type Integration = {
   name: string;
   /** Partner logo in public/integrationer/logos/, transparent background. */
   logo?: string;
+  /** Partner's own site. The logo in the hero links there (a followed link, for the link exchange). */
+  website?: string;
   /** "soon" shows a "Kommer snart" label. Only for integrations that are really on the way. */
   status: "live" | "soon";
   /** One line for the overview card. */
@@ -47,6 +49,8 @@ export const integrations: Integration[] = [
   {
     slug: "dinero",
     name: "Dinero",
+    logo: "/integrationer/logos/dinero.svg",
+    website: "https://dinero.dk",
     status: "live",
     description: "Send fakturakladder til Dinero, og se i Movena, når de er bogført og betalt.",
     hero: {

@@ -9707,3 +9707,24 @@ a.mv-path-start:hover .mv-path-go {
     transform: rotate(90deg);
   }
 }
+
+a.ig-flow-node {
+  transition: transform 0.2s ease;
+}
+
+a.ig-flow-node:hover {
+  transform: translateY(-2px);
+}
+
+a.ig-flow-node:focus-visible {
+  outline: 2px solid hsl(var(--primary));
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  a.ig-flow-node,
+  a.ig-flow-node:hover {
+    transition: none;
+    transform: none;
+  }
+}

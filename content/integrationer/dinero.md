@@ -9,7 +9,7 @@ Der er intet at sætte op på forhånd: ingen kontoplan, momskoder eller bankkon
 ## Det skal I bruge
 
 - En Movena-konto, hvor I er ejer eller administrator.
-- Dinero Pro eller Dinero Total. Et firma uden Pro vises gråt med teksten "Kræver Dinero Pro" og kan ikke vælges.
+- [Dinero](https://dinero.dk) Pro eller Dinero Total. Et firma uden Pro vises gråt med teksten "Kræver Dinero Pro" og kan ikke vælges.
 
 ## Sådan forbinder I
 

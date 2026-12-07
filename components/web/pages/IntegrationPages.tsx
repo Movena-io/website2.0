@@ -21,7 +21,7 @@ function T({ children }: { children: string }) {
 
 function Logo({ integration }: { integration: Integration }) {
   // Without a logo file the card shows the name as its title only.
-  return integration.logo ? <img className="ig-logo" src={integration.logo} alt={integration.name} /> : null;
+  return integration.logo ? <img className="ig-logo" src={integration.logo} alt="" /> : null;
 }
 
 /* ---------- /da/integrationer ---------- */
@@ -76,7 +76,7 @@ export function IntegrationsIndexPage() {
 function FlowVisual({ integration }: { integration: Integration }) {
   const { flow } = integration;
   return (
-    <div className="ig-flow" role="img" aria-label={`${flow.out.join(" og ")} sendes fra Movena til ${integration.name}. ${flow.back.join(", ")} hentes tilbage ${flow.backNote.toLowerCase()}.`}>
+    <div className="ig-flow" role="group" aria-label={`${flow.out.join(" og ")} sendes fra Movena til ${integration.name}. ${flow.back.join(", ")} hentes tilbage ${flow.backNote.toLowerCase()}.`}>
       <div className="ig-flow-node">
         <img src="/brand/movena-horizontal-primary.png" alt="" />
       </div>
@@ -93,13 +93,23 @@ function FlowVisual({ integration }: { integration: Integration }) {
           <small>{flow.backNote}</small>
         </div>
       </div>
-      <div className="ig-flow-node">
-        {integration.logo ? (
-          <img src={integration.logo} alt="" />
-        ) : (
-          <span className="ig-flow-name">{integration.name}</span>
-        )}
-      </div>
+      {integration.website ? (
+        <a className="ig-flow-node" href={integration.website} target="_blank" rel="noopener">
+          {integration.logo ? (
+            <img src={integration.logo} alt={integration.name} />
+          ) : (
+            <span className="ig-flow-name">{integration.name}</span>
+          )}
+        </a>
+      ) : (
+        <div className="ig-flow-node">
+          {integration.logo ? (
+            <img src={integration.logo} alt="" />
+          ) : (
+            <span className="ig-flow-name">{integration.name}</span>
+          )}
+        </div>
+      )}
     </div>
   );
 }

@@ -39,8 +39,21 @@ const englishFeatures: Array<[string, string]> = [
 const moved = (source: string, destination: string) => ({ source, destination, permanent: true });
 
 const nextConfig: NextConfig = {
+  /*
+    lib/data/blog.ts reads content/blog/*.md from disk when it loads, and the [locale] layout
+    imports it. Pages are prerendered, but a 404 is rendered at runtime in a Vercel function,
+    and without this the folder is not in that function: every unknown /da/... URL became a 500.
+  */
+  outputFileTracingIncludes: {
+    "/**": ["./content/blog/**/*"],
+  },
+
   async redirects() {
     return [
+      // A doubled locale (/da/da/...) came from article links written with /da that the
+      // locale-aware Link prefixed again. Google indexed some of them, so move them for good.
+      { source: "/da/da/:path*", destination: "/da/:path*", statusCode: 301 },
+
       // Danish only for now. Temporary (307) until the URL structure is final; see docs/go-live-decisions.md.
       { source: "/", destination: "/da", permanent: false },
 

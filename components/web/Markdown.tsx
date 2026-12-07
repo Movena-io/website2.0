@@ -1,11 +1,22 @@
 import { Fragment, type ReactNode } from "react";
 import { Link } from "./router";
+import { routing } from "@/i18n/routing";
 
 /*
   A small Markdown renderer for blog posts, so no extra dependency is needed.
   It builds React elements (never raw HTML): headings, paragraphs, lists, quotes,
   images, rules, **bold**, *italic*, `code` and [links](url).
 */
+
+/*
+  Link (next-intl) adds the locale prefix itself, so an article link written as
+  "/da/blog/x" would render as "/da/da/blog/x" and 404. Strip the prefix here so
+  both "/blog/x" and "/da/blog/x" work in Markdown.
+*/
+const LOCALE_PREFIX = new RegExp(`^/(?:${routing.locales.join("|")})(?=/|$|[?#])`);
+function withoutLocale(href: string): string {
+  return href.replace(LOCALE_PREFIX, "") || "/";
+}
 
 function inline(text: string, key = 0): ReactNode[] {
   const out: ReactNode[] = [];
@@ -23,7 +34,7 @@ function inline(text: string, key = 0): ReactNode[] {
       const safe = /^(https?:|mailto:|tel:|\/|#)/.test(href) ? href : "#";
       out.push(
         safe.startsWith("/") ? (
-          <Link key={id} to={safe}>
+          <Link key={id} to={withoutLocale(safe)}>
             {inline(label, n)}
           </Link>
         ) : (

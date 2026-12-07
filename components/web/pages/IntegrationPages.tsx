@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, ImageOff, Plug } from "lucide-react";
+import { ArrowLeft, ArrowRight, Plug } from "lucide-react";
 import { notFound } from "next/navigation";
 import { Link } from "@/components/web/router";
 import { Markdown } from "@/components/web/Markdown";
@@ -17,16 +17,6 @@ import { CallbackSection } from "./HomePage";
 /** Text from the data, with placeholders marked so they stand out in the preview. */
 function T({ children }: { children: string }) {
   return isMissing(children) ? <mark className="ig-missing">{children}</mark> : <>{children}</>;
-}
-
-/** Where a real picture of the app goes. Never a drawn screen in its place. */
-function MissingPicture({ what, className }: { what: string; className?: string }) {
-  return (
-    <div className={cx("ig-picture-missing", className)}>
-      <ImageOff strokeWidth={1.5} aria-hidden="true" />
-      <mark className="ig-missing">[Mangler billede: {what}]</mark>
-    </div>
-  );
 }
 
 function Logo({ integration }: { integration: Integration }) {
@@ -82,6 +72,41 @@ export function IntegrationsIndexPage() {
 
 /* ---------- /da/integrationer/<slug> ---------- */
 
+/*
+  What travels between Movena and the partner, drawn as two systems with labelled arrows.
+  Not an app screen: a diagram of facts from the app code, so nothing here pretends to be the product.
+*/
+function FlowVisual({ integration }: { integration: Integration }) {
+  const { flow } = integration;
+  return (
+    <div className="ig-flow" role="img" aria-label={`${flow.out.join(" og ")} sendes fra Movena til ${integration.name}. ${flow.back.join(", ")} hentes tilbage ${flow.backNote.toLowerCase()}.`}>
+      <div className="ig-flow-node">
+        <img src="/brand/movena-horizontal-primary.png" alt="" />
+      </div>
+      <div className="ig-flow-lines" aria-hidden="true">
+        {flow.out.map((label) => (
+          <div className="ig-flow-line is-out" key={label}>
+            <span className="ig-flow-chip">{label}</span>
+            <ArrowRight strokeWidth={1.5} />
+          </div>
+        ))}
+        <div className="ig-flow-line is-back">
+          <ArrowLeft strokeWidth={1.5} />
+          <span className="ig-flow-chip">{flow.back.join(" · ")}</span>
+          <small>{flow.backNote}</small>
+        </div>
+      </div>
+      <div className="ig-flow-node">
+        {integration.logo ? (
+          <img src={integration.logo} alt="" />
+        ) : (
+          <span className="ig-flow-name">{integration.name}</span>
+        )}
+      </div>
+    </div>
+  );
+}
+
 export function IntegrationPage({ slug }: { slug: string }) {
   const integration = getIntegration(slug);
   if (!integration) notFound();
@@ -89,8 +114,8 @@ export function IntegrationPage({ slug }: { slug: string }) {
   const guideUrl = `/integrationer/${integration.slug}/opsaetning`;
   return (
     <div className={cx("mv-home mv-feature ig-page", `ig-${integration.slug}`)}>
-      {/* 1. Split hero, as on the feature pages. */}
-      <section className="fx-hero is-split" data-enter>
+      {/* 1. Hero: the text, and what moves between the two systems. */}
+      <section className="fx-hero is-split ig-int-hero" data-enter>
         <div className="mv-wrap fx-split">
           <div className="fx-split-copy">
             <span className="mv-fkicker">
@@ -117,13 +142,13 @@ export function IntegrationPage({ slug }: { slug: string }) {
             )}
           </div>
           <div className="ig-hero-shot">
-            <MissingPicture what={`Integrationer-skærmen i Movena med ${integration.name} forbundet`} />
+            <FlowVisual integration={integration} />
           </div>
         </div>
       </section>
 
       {/* 2. Kender I det? */}
-      <section className="fx-problem">
+      <section className="fx-problem ig-problem">
         <div className="mv-wrap">
           <HeadRow
             eyebrow={<span className="fx-eyebrow">Kender I det?</span>}
@@ -138,11 +163,10 @@ export function IntegrationPage({ slug }: { slug: string }) {
               <T>{integration.problem.text}</T>
             </p>
           </HeadRow>
-          <MissingPicture what="uden og med Movena, Movenas egne fakturabilleder" className="is-wide" />
         </div>
       </section>
 
-      {/* 3. What goes to the partner. */}
+      {/* 3. What goes to the partner, and what Movena leaves alone. */}
       <section className="fx-solution">
         <div className="mv-wrap">
           <HeadRow title={<T>{integration.solution.title}</T>} className="is-big">
@@ -150,26 +174,24 @@ export function IntegrationPage({ slug }: { slug: string }) {
               <T>{integration.solution.lead}</T>
             </p>
           </HeadRow>
-          <div className="fx-bento">
-            {integration.cards.map((card, index) => (
-              <article className={cx("fx-card", index === 2 ? "is-dark" : "is-wide")} key={index}>
-                <div className="fx-card-copy">
-                  <span className="mv-tag">
-                    <T>{card.tag}</T>
-                  </span>
-                  <h3>
-                    <T>{card.title}</T>
-                  </h3>
-                  <p>
-                    <T>{card.text}</T>
-                  </p>
-                </div>
-                <div className="fx-card-visual">
-                  <MissingPicture what="Movena-skærm" />
-                </div>
-              </article>
+          <ul className="ig-cards">
+            {integration.cards.map(({ icon: Icon, tag, title, text }) => (
+              <li className="ig-card-info" key={tag}>
+                <Icon strokeWidth={1.5} aria-hidden="true" />
+                <span className="mv-tag">{tag}</span>
+                <h3>{title}</h3>
+                <p>{text}</p>
+              </li>
             ))}
-          </div>
+          </ul>
+          <ul className="ig-promises">
+            {integration.promises.map((promise) => (
+              <li key={promise.title}>
+                <strong>{promise.title}</strong>
+                <span>{promise.text}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 
@@ -193,7 +215,7 @@ export function IntegrationPage({ slug }: { slug: string }) {
           </ol>
           {hasGuide && (
             <Link className="ig-guide-link is-light" to={guideUrl}>
-              Se hele guiden <ArrowRight aria-hidden="true" />
+              Se hele guiden med billeder <ArrowRight aria-hidden="true" />
             </Link>
           )}
         </div>

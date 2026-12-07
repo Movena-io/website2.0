@@ -8,6 +8,8 @@
   Slugs never change: Dinero links to /da/integrationer/dinero/opsaetning.
 */
 
+import { FileUp, RefreshCw, UserPlus, type LucideIcon } from "lucide-react";
+
 export type Integration = {
   slug: string;
   name: string;
@@ -19,51 +21,93 @@ export type Integration = {
   description: string;
   hero: { title: string; lead: string };
   problem: { title: string; rest: string; text: string };
+  /** What travels between Movena and the partner: drawn as the hero's flow visual. */
+  flow: { out: string[]; back: string[]; backNote: string };
   solution: { title: string; lead: string };
   cards: [Card, Card, Card];
-  /** "Det skal I bruge", shown on the navy band and in the guide. */
+  /** Short reassurances: what Movena doesn't do, what it doesn't need. */
+  promises: Array<{ title: string; text: string }>;
+  /** "Det skal I bruge", shown on the navy band. */
   requirements: string[];
   /** The short version of the guide's steps, for the navy band. */
   steps: string[];
 };
 
-type Card = { tag: string; title: string; text: string };
+type Card = { icon: LucideIcon; tag: string; title: string; text: string };
 
 export const missing = (what: string) => `[Mangler tekst: ${what}]`;
 
 export const isMissing = (text: string) => text.startsWith("[Mangler");
 
+/*
+  Dinero: every claim comes from the app code (checked 7.12.2026) and Samuel's own description
+  of the flow. The copy is a draft for Samuel to approve.
+*/
 export const integrations: Integration[] = [
   {
     slug: "dinero",
     name: "Dinero",
     status: "live",
-    description: missing("Dinero, én linje til oversigten"),
+    description: "Send fakturakladder til Dinero, og se i Movena, når de er bogført og betalt.",
     hero: {
-      title: missing("Dinero hero H1"),
-      lead: missing("Dinero hero lead"),
+      title: "Fra færdig opgave til faktura i Dinero",
+      lead: "Forbind Movena med Dinero, og send fakturakladden med ét tryk. I Movena kan I se, når den er bogført og betalt.",
     },
     problem: {
-      title: missing("Dinero, Kender I det? overskrift"),
-      rest: "",
-      text: missing("Dinero, Kender I det? tekst"),
+      title: "Fakturaen tastes ind to gange",
+      rest: "først i jeres system, så i Dinero",
+      text: "Når opgaven er færdig, skal kunde, linjer og beløb skrives ind i Dinero igen. Det tager tid, og der sniger sig fejl ind.",
+    },
+    flow: {
+      out: ["Fakturakladde", "Ny kunde"],
+      back: ["Bogført", "Betalt", "Krediteret"],
+      backNote: "Hvert kvarter",
     },
     solution: {
-      title: missing("Dinero, hvad sendes til Dinero, overskrift"),
-      lead: missing("Dinero, hvad sendes til Dinero, lead"),
+      title: "Det sender Movena til Dinero",
+      lead: "Kun det, I selv beder om. Resten klarer I i Dinero, som I plejer.",
     },
     cards: [
-      { tag: missing("kort 1, tag"), title: missing("kort 1, titel"), text: missing("kort 1, tekst") },
-      { tag: missing("kort 2, tag"), title: missing("kort 2, titel"), text: missing("kort 2, tekst") },
-      { tag: missing("kort 3, tag"), title: missing("kort 3, titel"), text: missing("kort 3, tekst") },
+      {
+        icon: FileUp,
+        tag: "Fakturakladder",
+        title: "Sendt med ét tryk",
+        text: "Tryk \"Send kladde til Dinero\", så ligger kladden klar i Dinero til at blive bogført.",
+      },
+      {
+        icon: UserPlus,
+        tag: "Kunder",
+        title: "Oprettet, hvis de mangler",
+        text: "Findes kunden ikke i Dinero, opretter Movena den. Kunder, der allerede findes, bliver ikke ændret.",
+      },
+      {
+        icon: RefreshCw,
+        tag: "Status",
+        title: "Bogført og betalt",
+        text: "Hvert kvarter henter Movena status fra Dinero, så I kan se, om fakturaen er bogført, betalt eller krediteret.",
+      },
+    ],
+    promises: [
+      {
+        title: "I bogfører selv",
+        text: "Movena bogfører aldrig en faktura og sender den aldrig til kunden. Det gør I i Dinero.",
+      },
+      {
+        title: "Intet at sætte op",
+        text: "Ingen kontoplan, momskoder eller bankkonto. Dinero klarer moms og betalingsbetingelser.",
+      },
+      {
+        title: "Intet bliver slettet",
+        text: "Afbryder I forbindelsen, bliver alt liggende, både i Dinero og i Movena.",
+      },
     ],
     requirements: [
       "En Movena-konto, hvor I er ejer eller administrator.",
       "Dinero Pro eller Dinero Total.",
     ],
     steps: [
-      "Gå til Indstillinger og derefter Integrationer i Movena.",
-      "Tryk \"Forbind Dinero\", log ind med jeres Dinero-login, og giv Movena adgang.",
+      "Gå til Indstillinger og derefter Integrationer, og tryk \"Forbind Dinero\".",
+      "Log ind med jeres Dinero-login, og tryk \"Accept\" for at give Movena adgang.",
       "Tilbage i Movena vælger I firmaet under \"Vælg firma i Dinero\".",
     ],
   },

@@ -54,7 +54,7 @@ export const integrations: Integration[] = [
     status: "live",
     description: "Send fakturakladder til Dinero, og se i Movena, når de er bogført og betalt.",
     hero: {
-      title: "Fra færdig opgave til faktura i Dinero",
+      title: "Movena + Dinero",
       lead: "Forbind Movena med Dinero, og send fakturakladden med ét tryk. I Movena kan I se, når den er bogført og betalt.",
     },
     problem: {

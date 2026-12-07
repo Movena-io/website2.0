@@ -9746,8 +9746,9 @@ a.ig-flow-node:focus-visible {
   color: var(--mv-primary);
 }
 
-.ig-hero-guide:hover {
-  color: var(--mv-primary);
+/* Second hero link: same weight and arrow as "Bliv ringet op", in ink so the call stays first. */
+.site .mv-hero-cta.ig-hero-guide {
+  color: var(--mv-ink);
 }
 
 .mv-home .fx-split-copy .ig-kicker {

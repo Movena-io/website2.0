@@ -139,8 +139,8 @@ export function IntegrationPage({ slug }: { slug: string }) {
                 Bliv ringet op <ArrowRight aria-hidden="true" />
               </Link>
               {hasGuide && (
-                <Link className="mv-hero-tel ig-hero-guide" to={guideUrl}>
-                  Opsætningsguide
+                <Link className="mv-hero-cta ig-hero-guide" to={guideUrl}>
+                  Opsætningsguide <ArrowRight aria-hidden="true" />
                 </Link>
               )}
             </div>

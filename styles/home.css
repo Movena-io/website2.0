@@ -9485,3 +9485,15 @@ a.mv-path-start:hover .mv-path-go {
     margin-top: 40px;
   }
 }
+
+/* Guide screenshots: shown whole, never wider than the text, and tall login screens kept to a readable size. */
+.ig-prose figure {
+  margin: 24px 0 8px;
+}
+
+.mv-home .ig-prose figure img {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  max-height: 520px;
+}

@@ -59,12 +59,12 @@ export const integrations: Integration[] = [
     ],
     requirements: [
       "En Movena-konto, hvor I er ejer eller administrator.",
-      "Et Dinero-abonnement, der kan bruges med integrationer.",
+      "Dinero Pro eller Dinero Total.",
     ],
     steps: [
       "Gå til Indstillinger og derefter Integrationer i Movena.",
-      "Tryk Forbind ud for Dinero, og log ind med jeres Dinero-login.",
-      "Vælg firmaet i Dinero, og giv Movena adgang.",
+      "Tryk \"Forbind Dinero\", log ind med jeres Dinero-login, og giv Movena adgang.",
+      "Tilbage i Movena vælger I firmaet under \"Vælg firma i Dinero\".",
     ],
   },
 ];

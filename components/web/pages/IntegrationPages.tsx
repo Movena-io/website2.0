@@ -20,11 +20,8 @@ function T({ children }: { children: string }) {
 }
 
 function Logo({ integration }: { integration: Integration }) {
-  return integration.logo ? (
-    <img className="ig-logo" src={integration.logo} alt={integration.name} />
-  ) : (
-    <mark className="ig-missing ig-logo-missing">[Mangler logo: {integration.name}]</mark>
-  );
+  // Without a logo file the card shows the name as its title only.
+  return integration.logo ? <img className="ig-logo" src={integration.logo} alt={integration.name} /> : null;
 }
 
 /* ---------- /da/integrationer ---------- */
@@ -36,10 +33,10 @@ export function IntegrationsIndexPage() {
         <div className="mv-wrap ig-hero-inner">
           <span className="fx-eyebrow">Integrationer</span>
           <h1 className="mv-h1 fx-h1">
-            <T>[Mangler tekst: Integrationer H1]</T>
+            Forbind Movena med jeres andre programmer
           </h1>
           <p className="fx-lead">
-            <T>[Mangler tekst: Integrationer lead]</T>
+            Forbind Movena med de programmer, I allerede bruger, så I ikke taster det samme ind to gange.
           </p>
         </div>
       </section>

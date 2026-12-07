@@ -6,7 +6,7 @@ type Params = Promise<{ locale: string }>;
 
 export const metadata = pageMeta({
   title: "Integrationer · Movena",
-  description: "[Mangler tekst: Integrationer meta-beskrivelse]",
+  description: "Forbind Movena med de programmer, I allerede bruger, så I ikke taster det samme ind to gange.",
   path: "/integrationer",
   // No share image of its own yet.
   image: "/og/forside.png",

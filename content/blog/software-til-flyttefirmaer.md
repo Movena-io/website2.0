@@ -99,6 +99,8 @@ Det er ikke en funktionsliste. Det er et fundament, der erstatter den måde, fly
 
 Uanset hvilken vej I vælger, er der otte kritiske områder, I bør vurdere enhver leverandør på. Mangler et system bare ét af dem, fortryder I med stor sandsynlighed valget inden for 12 måneder.
 
+Vil I se, hvordan et job løber gennem et [system til flyttefirma](/blog/system-til-flyttefirma) trin for trin, har vi gennemgået det her.
+
 ### 1. En tilbudsbygger med skabeloner
 
 Et tilbud skal kunne laves på under 5 minutter. Med et prisgrundlag på mandetimer, kørsel og tillæg, automatisk momsberegning og digital underskrift. Kopierer I stadig fra et gammelt tilbud i Word, koster det jer både tid og professionel troværdighed.

@@ -36,7 +36,7 @@ export function IntegrationsIndexPage() {
             Forbind Movena med jeres andre programmer
           </h1>
           <p className="fx-lead">
-            Forbind Movena med de programmer, I allerede bruger, så I ikke taster det samme ind to gange.
+            Så taster I ikke det samme ind to gange. Lige nu kan Movena forbindes med Dinero.
           </p>
         </div>
       </section>

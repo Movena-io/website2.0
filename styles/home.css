@@ -9728,3 +9728,28 @@ a.ig-flow-node:focus-visible {
     transform: none;
   }
 }
+
+/* Dinero page: plain label above the H1, not a pill. */
+.ig-kicker {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0 0 20px;
+  color: var(--mv-ink);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.ig-kicker svg {
+  width: 16px;
+  height: 16px;
+  color: var(--mv-primary);
+}
+
+.ig-hero-guide:hover {
+  color: var(--mv-primary);
+}
+
+.mv-home .fx-split-copy .ig-kicker {
+  margin-bottom: 28px;
+}

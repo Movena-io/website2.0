@@ -1,4 +1,4 @@
-import { ArrowLeft, ArrowRight, Plug } from "lucide-react";
+import { ArrowLeft, ArrowRight, Zap } from "lucide-react";
 import { notFound } from "next/navigation";
 import { Link } from "@/components/web/router";
 import { Markdown } from "@/components/web/Markdown";
@@ -125,9 +125,9 @@ export function IntegrationPage({ slug }: { slug: string }) {
       <section className="fx-hero is-split ig-int-hero" data-enter>
         <div className="mv-wrap fx-split">
           <div className="fx-split-copy">
-            <span className="mv-fkicker">
-              <Plug strokeWidth={1.5} aria-hidden="true" /> Integration · {integration.name}
-            </span>
+            <p className="ig-kicker">
+              <Zap strokeWidth={1.5} aria-hidden="true" /> {integration.name} Integration
+            </p>
             <h1 className="mv-h1 fx-h1">
               <T>{integration.hero.title}</T>
             </h1>
@@ -138,15 +138,12 @@ export function IntegrationPage({ slug }: { slug: string }) {
               <Link className="mv-hero-cta" to="/bliv-ringet-op">
                 Bliv ringet op <ArrowRight aria-hidden="true" />
               </Link>
-              <a className="mv-hero-tel" href="tel:+4550282856">
-                +45 50 28 28 56
-              </a>
+              {hasGuide && (
+                <Link className="mv-hero-tel ig-hero-guide" to={guideUrl}>
+                  Opsætningsguide
+                </Link>
+              )}
             </div>
-            {hasGuide && (
-              <Link className="ig-guide-link" to={guideUrl}>
-                Se opsætningsguiden <ArrowRight aria-hidden="true" />
-              </Link>
-            )}
           </div>
           <div className="ig-hero-shot">
             <FlowVisual integration={integration} />

@@ -65,11 +65,9 @@ Dinero-kortet viser "Forbundet" og "Forbundet til" efterfulgt af firmaets navn, 
 
 ## Sådan kobler I fra igen
 
-1. Gå til Indstillinger og derefter Integrationer.
-2. Tryk "Afbryd forbindelsen" på Dinero-kortet.
-3. Bekræft ved at trykke "Afbryd forbindelsen" i dialogen "Afbryd forbindelsen til Dinero?". Har I kladder, der ikke er bogført, viser dialogen, hvor mange der bliver liggende i Dinero.
+Gå til Indstillinger og derefter Integrationer, og tryk "Afbryd forbindelsen" på Dinero-kortet. Så er forbindelsen afbrudt, og kortet står igen som "Ikke forbundet".
 
-Movena viser "Forbindelsen er afbrudt", og kortet står igen som "Ikke forbundet". Der bliver ikke slettet noget, hverken i Dinero eller i Movena. Vil I forbinde til et andet Dinero-firma, skal I først afbryde forbindelsen og derefter forbinde igen.
+Der bliver ikke slettet noget, hverken i Dinero eller i Movena. Vil I forbinde til et andet Dinero-firma, skal I først afbryde forbindelsen og derefter forbinde igen.
 
 ## Brug for hjælp?
 

@@ -3,9 +3,9 @@ import { HomePage } from "@/components/web/pages/HomePage";
 import { pageMeta } from "@/lib/seo";
 
 export const metadata = pageMeta({
-  title: "Movena · Software til flyttefirmaer",
+  title: "Movena · System og software til flyttefirmaer",
   description:
-    "Software til flyttefirmaer, som ønsker alt samlet ét sted. Forespørgsler, tilbud, planlægning, medarbejdere og fakturering i én platform.",
+    "System til flyttefirmaer, som ønsker alt samlet ét sted. Forespørgsler, tilbud, planlægning, medarbejdere og fakturering i én platform.",
   path: "/",
 });
 

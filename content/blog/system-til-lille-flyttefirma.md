@@ -6,7 +6,7 @@ category: Perspective
 readTime: 5 min
 cover: /blog/organised-at-one-truck-da.png
 coverAlt: En flyttebil til venstre og ti flyttebiler til højre under overskriften Styr på det fra første bil
-seoTitle: System til flyttefirma: Derfor skal I ikke vente
+seoTitle: System til lille flyttefirma: derfor skal I ikke vente
 seoDescription: Et system til flyttefirmaet fra første bil gør væksten lettere. Det, I bygger, mens I venter, skal rives ned igen, når I har mindst tid.
 source: website2.0/content/blog/organised-at-one-truck.da.md
 ---

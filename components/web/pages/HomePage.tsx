@@ -174,7 +174,7 @@ function Hero() {
           </span>
         </h1>
         <div className="mv-hero-sub">
-          <p className="mv-hero-lead">Software til flyttefirmaer, som ønsker alt samlet ét sted.</p>
+          <p className="mv-hero-lead">System til flyttefirmaer, som ønsker alt samlet ét sted.</p>
           <div className="mv-hero-links">
             <Link className="mv-hero-cta" to="/bliv-ringet-op">
               Bliv ringet op <ArrowRight aria-hidden="true" />

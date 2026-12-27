@@ -580,6 +580,59 @@ export function PainCardPicture({ picture }: { picture: PainPicture }) {
   );
 }
 
+// "Uden": the same rows as loose notes, lying crooked and out of line.
+export function UdenNotes({ picture }: { picture: PainPicture }) {
+  const { icon: Icon, title, badge, rows, foot } = picture;
+  const Foot = foot.icon;
+  return (
+    <div className="um-notes">
+      <span className="um-note is-head">
+        <Icon strokeWidth={1.5} /> {title}
+        <b>{badge.text}</b>
+      </span>
+      {rows.map(({ lead: Lead, label, value, tone }) => (
+        <span className="um-note" key={label}>
+          {typeof Lead === "string" ? <i>{Lead}</i> : <Lead strokeWidth={1.5} />}
+          {label}
+          <em className={cx(tone && `is-${tone}`)}>{value}</em>
+        </span>
+      ))}
+      <span className="um-foot">
+        <Foot strokeWidth={1.5} /> {foot.text}
+      </span>
+    </div>
+  );
+}
+
+// "Med": the tidy card. The first time it scrolls into view its rows slide from the
+// crooked "uden" position into line. Without JavaScript, or under reduced motion, it
+// is simply tidy from the start.
+export function MedCard({ picture }: { picture: PainPicture }) {
+  const ref = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const card = ref.current;
+    if (!card || !("IntersectionObserver" in window)) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    if (card.getBoundingClientRect().top < window.innerHeight) return;
+    card.dataset.settle = "wait";
+    const observer = new IntersectionObserver(
+      ([entry]) => {
+        if (!entry.isIntersecting) return;
+        card.dataset.settle = "done";
+        observer.disconnect();
+      },
+      { threshold: 0.6 },
+    );
+    observer.observe(card);
+    return () => observer.disconnect();
+  }, []);
+  return (
+    <div className="um-card" ref={ref}>
+      <PainCardPicture picture={picture} />
+    </div>
+  );
+}
+
 const pains: Array<{ kind: PainKind; title: string; text: string }> = [
   {
     kind: "crew",
@@ -598,48 +651,40 @@ const pains: Array<{ kind: PainKind; title: string; text: string }> = [
   },
 ];
 
+// One panel, two halves: the problems on dull grey, the same three things solved on blue.
 function PainSection() {
-  const [withMovena, setWithMovena] = useState(true);
   return (
-    <section className={cx("mv-pain", withMovena && "is-with")}>
+    <section className="mv-pain">
       <div className="mv-wrap">
         <div className="mv-pain-head">
           <h2 className="mv-h2 mv-pain-title">
             I knokler hver dag, <span>men virksomheden vokser ikke</span>
           </h2>
-          <div className="mv-toggle" role="group" aria-label="Vis hverdagen">
-            <button type="button" aria-pressed={withMovena} onClick={() => setWithMovena(true)}>
-              Med Movena
-            </button>
-            <button type="button" aria-pressed={!withMovena} onClick={() => setWithMovena(false)}>
-              Uden Movena
-            </button>
-          </div>
         </div>
-        <ul className="mv-pain-grid">
+        <ul className="um-grid">
           {pains.map((pain) => (
-            <li className="mv-pain-card" key={pain.kind}>
-              <div className="mv-pain-visual" aria-hidden="true">
-                <div className="mv-pain-before">
-                  <span className="mv-pain-tag">Uden Movena</span>
-                  <PainCardPicture picture={painPictures[pain.kind].uden} />
-                </div>
-                <div className="mv-pain-after">
-                  <span className="mv-pain-tag">Med Movena</span>
-                  <PainCardPicture picture={painPictures[pain.kind].med} />
-                </div>
-              </div>
-              <div className="mv-pain-copy">
+            <li className="um-item" key={pain.kind}>
+              <div className="um-uden">
+                <span className="um-label">Uden Movena</span>
                 <h3>{pain.title}</h3>
                 <p>{pain.text}</p>
-                <Link className="mv-pain-link" to={solutionLinks[pain.kind]}>
+                <div className="um-visual" aria-hidden="true">
+                  <UdenNotes picture={painPictures[pain.kind].uden} />
+                </div>
+              </div>
+              <div className="um-med">
+                <span className="um-label">Med Movena</span>
+                <div className="um-visual" aria-hidden="true">
+                  <MedCard picture={painPictures[pain.kind].med} />
+                </div>
+                <Link className="um-link" to={solutionLinks[pain.kind]}>
                   Se løsningen <ArrowRight aria-hidden="true" />
                 </Link>
               </div>
             </li>
           ))}
         </ul>
-     </div>
+      </div>
     </section>
   );
 }

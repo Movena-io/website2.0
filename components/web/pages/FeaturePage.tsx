@@ -66,9 +66,10 @@ import { features, getFeature, type Feature, type FeatureKey } from "@/lib/data/
 import {
   AdminScreen,
   CallbackSection,
-  PainCardPicture,
+  MedCard,
   painPictures,
   PhoneDay,
+  UdenNotes,
   type PainPicture,
 } from "./HomePage";
 
@@ -763,17 +764,17 @@ function Problem({ problem }: { problem: Content["problem"] }) {
         >
           <p className="fx-text">{problem.text}</p>
         </HeadRow>
-        <div className="fx-pair" aria-hidden="true">
-          <div className="fx-pair-card is-uden">
-            <span className="mv-pain-tag">Uden Movena</span>
-            <PainCardPicture picture={problem.uden} />
+        <div className="um-pair" aria-hidden="true">
+          <div className="um-uden">
+            <span className="um-label">Uden Movena</span>
+            <UdenNotes picture={problem.uden} />
           </div>
-          <span className="fx-pair-arrow">
+          <span className="um-arrow">
             <ArrowRight strokeWidth={1.5} />
           </span>
-          <div className="fx-pair-card is-med">
-            <span className="mv-pain-tag">Med Movena</span>
-            <PainCardPicture picture={problem.med} />
+          <div className="um-med">
+            <span className="um-label">Med Movena</span>
+            <MedCard picture={problem.med} />
           </div>
         </div>
       </div>
